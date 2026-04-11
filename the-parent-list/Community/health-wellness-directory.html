@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Health & Wellness Directory</title>
+    <style>
+        /* Color palette */
+        :root {
+           
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .btn-small {
+            font-size: 14px;
+            padding: 8px 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Directory Header */
+        .directory-header {
+            background-color: var(--color-primary);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: -30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-group select, 
+        .filter-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .search-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .search-button:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Resource Section */
+        .resource-section {
+            padding: 50px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-image {
+            height: 150px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .resource-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .resource-type {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+            margin-bottom: 10px;
+            width: auto;
+            max-width: fit-content;
+        }
+        
+        .health {
+            background-color: var(--color-primary);
+        }
+        
+        .resource-title {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .resource-meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .free-tag {
+            background-color: var(--color-success);
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 8px;
+        }
+        
+        .resource-contact {
+            margin-bottom: 15px;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+        
+        .view-details-btn {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 6px 0;
+            text-align: center;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            transition: background-color 0.3s;
+            display: block;
+            width: 120px;
+            margin: 0 auto;
+        }
+        
+        .view-details-btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #777;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: var(--color-dark);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-body p {
+            margin-bottom: 10px;
+        }
+        
+        .modal-body h4 {
+            margin: 15px 0 10px;
+            color: var(--color-primary);
+        }
+        
+        .modal-footer {
+            text-align: right;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Category Section Styles */
+        .subcategory-section {
+            padding: 30px 0;
+        }
+        
+        .subcategory-section:nth-child(even) {
+            background-color: var(--color-cream);
+        }
+        
+        /* Ad Spaces */
+        .ad-banner {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px dashed #ccc;
+            color: #777;
+            margin: 50px 0;
+            width: 100%;
+        }
+        
+        .ad-horizontal {
+            height: 150px;
+        }
+        
+        /* Section title */
+        .section-title h1 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .white-text {
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: transparent;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 14px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html" style="color: var(--color-primary);">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Directory Header -->
+    <section class="directory-header">
+        <div class="container">
+            <h1>Health & Wellness Directory</h1>
+            <p style="font-size: 18px; max-width: 800px; margin: 15px auto 0;">Find trusted pediatric healthcare providers, specialists, and wellness resources in your area</p>
+        </div>
+    </section>
+    
+    <!-- Search Section -->
+    <section class="container">
+        <div class="search-section">
+            <form>
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label for="subcategory">Subcategory</label>
+                        <select id="subcategory">
+                            <option value="">All Subcategories</option>
+                            <option value="pediatrician">Pediatricians</option>
+                            <option value="dentist">Pediatric Dentists</option>
+                            <option value="allergist">Allergists</option>
+                            <option value="sleep">Sleep Disorders Centers</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="county">County</label>
+                        <select id="county">
+                            <option value="">All Counties</option>
+                            <option value="hillsborough">Hillsborough County</option>
+                            <option value="pinellas">Pinellas County</option>
+                            <option value="pasco">Pasco County</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="area">Area/Neighborhood</label>
+                        <select id="area">
+                            <option value="">All Areas</option>
+                            <option value="">-- Select a county first --</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <div class="filter-group" style="margin: 0; flex: 1; margin-right: 20px;">
+                        <input type="text" placeholder="Search by name, specialty, or service..." style="padding: 12px 15px;">
+                    </div>
+                    <button type="submit" class="search-button">Search Resources</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Pediatric Dentists Section -->
+    <section id="pediatric-dentists" class="subcategory-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pediatric Dentists</h2>
+                <a href="#" class="btn btn-small">View all</a>
+            </div>
+            
+            <div class="resource-grid">
+                <!-- Kids Smiles - South Tampa -->
+                <div class="resource-card">
+                    <div class="resource-image">Pediatric Dentist Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Pediatric Dentist</span>
+                        <h3 class="resource-title">Kids Smiles Pediatric Dentistry - South Tampa</h3>
+                        <div class="resource-contact">
+                            <p>📍 2816 W Virginia Ave, Tampa, FL 33607</p>
+                            <p>📞 (813) 879-7167</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('kids-smiles-south')">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Kids Smiles - Town 'N' Country -->
+                <div class="resource-card">
+                    <div class="resource-image">Pediatric Dentist Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Pediatric Dentist</span>
+                        <h3 class="resource-title">Kids Smiles Pediatric Dentistry - Town 'N' Country</h3>
+                        <div class="resource-contact">
+                            <p>📍 6730 Memorial Hwy, Tampa, FL 33615</p>
+                            <p>📞 (813) 820-3031</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('kids-smiles-town')">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Bee Pediatric - Wesley Chapel -->
+                <div class="resource-card">
+                    <div class="resource-image">Pediatric Dentist Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Pediatric Dentist</span>
+                        <h3 class="resource-title">Bee Pediatric Dentistry - Wesley Chapel</h3>
+                        <div class="resource-contact">
+                            <p>📍 2242 Ashley Oaks Cir, Wesley Chapel, FL 33544</p>
+                            <p>📞 (813) 991-5300</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('bee-wesley')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sleep Specialists Section -->
+    <section id="sleep-specialists" class="subcategory-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sleep Specialists</h2>
+                <a href="#" class="btn btn-small">View all</a>
+            </div>
+            
+            <div class="resource-grid">
+                <!-- BayCare Kids Sleep Center -->
+                <div class="resource-card">
+                    <div class="resource-image">Sleep Center Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Sleep Disorders Center</span>
+                        <h3 class="resource-title">BayCare Kids Sleep Center at Hampton Lakes</h3>
+                        <div class="resource-contact">
+                            <p>📍 12780 Race Track Road, Suite 115, Tampa, FL 33626</p>
+                            <p>📞 (813) 635-2110</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('baycare')">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Children's Sleep Lab - Lutz -->
+                <div class="resource-card">
+                    <div class="resource-image">Sleep Center Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Sleep Disorders Center</span>
+                        <h3 class="resource-title">Children's Sleep Lab - Lutz</h3>
+                        <div class="resource-contact">
+                            <p>📍 4211 Van Dyke Road, Suite 5, Lutz, FL 33558</p>
+                            <p>📞 (813) 265-0665</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('sleep-lutz')">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Children's Sleep Lab - South Tampa -->
+                <div class="resource-card">
+                    <div class="resource-image">Sleep Center Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Sleep Disorders Center</span>
+                        <h3 class="resource-title">Children's Sleep Lab - South Tampa</h3>
+                        <div class="resource-contact">
+                            <p>📍 508 S Habana Ave, Suite 340, Tampa, FL 33609</p>
+                            <p>📞 (813) 874-3500</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('sleep-tampa')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pediatricians & Allergists Section -->
+    <section id="pediatricians" class="subcategory-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pediatricians & Allergists</h2>
+                <a href="#" class="btn btn-small">View all</a>
+            </div>
+            
+            <div class="resource-grid">
+                <!-- Dr. Nalin Patel -->
+                <div class="resource-card">
+                    <div class="resource-image">Doctor Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Pediatric Allergist</span>
+                        <h3 class="resource-title">Dr. Nalin Patel - Tampa ENT & Allergy</h3>
+                        <div class="resource-contact">
+                            <p>📍 26732 Wesley Chapel Blvd, Wesley Chapel, FL 33544</p>
+                            <p>📞 (813) 994-8900</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('dr-patel')">Learn More</button>
+                    </div>
+                </div>
+                
+                <!-- Dr. Norma López-Molina -->
+                <div class="resource-card">
+                    <div class="resource-image">Doctor Image</div>
+                    <div class="resource-content">
+                        <span class="resource-type health">Pediatrician</span>
+                        <h3 class="resource-title">Dr. Norma López-Molina - Evara Health</h3>
+                        <div class="resource-contact">
+                            <p>📍 247 S Huey Ave, Tarpon Springs, FL 34689</p>
+                            <p>📞 (727) 824-8181</p>
+                        </div>
+                        <button class="view-details-btn" onclick="openModal('dr-lopez')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Ad Banner -->
+    <section class="container">
+        <div class="ad-banner ad-horizontal">
+            <div>
+                <div class="ad-text">ADVERTISING SPACE</div>
+                <p>Horizontal banner (970x150)</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modals for resource details -->
+    <!-- Kids Smiles South Tampa Modal -->
+    <div id="kids-smiles-south-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('kids-smiles-south')">&times;</span>
+            <div class="modal-header">
+                <h2>Kids Smiles Pediatric Dentistry - South Tampa Office</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Pediatric Dentist</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 2816 W Virginia Ave, Tampa, FL 33607</p>
+                <p><strong>Phone:</strong> (813) 879-7167</p>
+                <p><strong>Website:</strong> <a href="https://kidssmilesdental.com/" target="_blank">kidssmilesdental.com</a></p>
+                <p><strong>Area:</strong> Tampa - Near West Tampa / Midtown (Hillsborough County)</p>
+                
+                <h4>Services</h4>
+                <p>General pediatric dentistry, Spanish-speaking available</p>
+                
+                <h4>Description</h4>
+                <p>Pediatric dental office offering compassionate care for children of all abilities. Board-certified specialists available.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Main location. Home to Dr. Frank Sierra.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('kids-smiles-south')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Kids Smiles Town Modal -->
+    <div id="kids-smiles-town-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('kids-smiles-town')">&times;</span>
+            <div class="modal-header">
+                <h2>Kids Smiles Pediatric Dentistry - Town 'N' Country Office</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Pediatric Dentist</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 6730 Memorial Hwy, Tampa, FL 33615</p>
+                <p><strong>Phone:</strong> (813) 820-3031</p>
+                <p><strong>Website:</strong> <a href="https://kidssmilesdental.com/contact/town-n-country-pediatric-dentist-office/" target="_blank">kidssmilesdental.com</a></p>
+                <p><strong>Area:</strong> Tampa - Town 'N' Country (Hillsborough County)</p>
+                
+                <h4>Services</h4>
+                <p>General pediatric dentistry, Spanish-speaking available</p>
+                
+                <h4>Description</h4>
+                <p>Pediatric dental office with bilingual staff and experience working with diverse patient needs.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Second location of Kids Smiles Pediatric Dentistry.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('kids-smiles-town')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bee Pediatric Wesley Chapel Modal -->
+    <div id="bee-wesley-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('bee-wesley')">&times;</span>
+            <div class="modal-header">
+                <h2>Bee Pediatric Dentistry - Wesley Chapel Office</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Pediatric Dentist</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 2242 Ashley Oaks Cir, Wesley Chapel, FL 33544</p>
+                <p><strong>Phone:</strong> (813) 991-5300</p>
+                <p><strong>Website:</strong> <a href="https://drbeepd.com/" target="_blank">drbeepd.com</a></p>
+                <p><strong>Area:</strong> Wesley Chapel - Seven Oaks area (Pasco County)</p>
+                
+                <h4>Description</h4>
+                <p>Pediatric dental care for children, known for autism-friendly practices and compassionate approach.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Main office; led by Dr. Bezerra ("Dr. Bee").</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('bee-wesley')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BayCare Kids Sleep Center Modal -->
+    <div id="baycare-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('baycare')">&times;</span>
+            <div class="modal-header">
+                <h2>BayCare Kids Sleep Center at Hampton Lakes</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Sleep Disorders Center</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 12780 Race Track Road, Suite 115, Tampa, FL 33626</p>
+                <p><strong>Phone:</strong> (813) 635-2110</p>
+                <p><strong>Website:</strong> <a href="https://baycare.org/locations/b/baycare-kids-sleep-center" target="_blank">baycare.org</a></p>
+                <p><strong>Area:</strong> Tampa - Westchase (Hillsborough County)</p>
+                
+                <h4>Services</h4>
+                <p>Pediatric Sleep Disorders, Child-friendly Environment, Family Accommodations</p>
+                
+                <h4>Description</h4>
+                <p>Full-service pediatric sleep center offering diagnostic testing for sleep disorders such as narcolepsy, parasomnias, sleep apnea, and snoring. Child-friendly environment with accommodations for parents.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Located inside BayCare Outpatient Center. After-hours assistance at (813) 749-7826.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('baycare')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Children's Sleep Lab Lutz Modal -->
+    <div id="sleep-lutz-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('sleep-lutz')">&times;</span>
+            <div class="modal-header">
+                <h2>Children's Sleep Lab - Lutz</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Sleep Disorders Center</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 4211 Van Dyke Road, Suite 5, Lutz, FL 33558</p>
+                <p><strong>Phone:</strong> (813) 265-0665</p>
+                <p><strong>Website:</strong> <a href="https://childrenssleeplab.com/services/pediatric-sleep-consultations/" target="_blank">childrenssleeplab.com</a></p>
+                <p><strong>Area:</strong> North Tampa / Lutz (Hillsborough County)</p>
+                
+                <h4>Services</h4>
+                <p>Pediatric Sleep Disorders, Overnight Sleep Studies, Family Accommodations</p>
+                
+                <h4>Description</h4>
+                <p>Comprehensive pediatric sleep consultations and diagnostic testing center specializing in sleep apnea, narcolepsy, insomnia, and parasomnias. Child-focused environment with overnight testing available.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Specializes in pediatric sleep apnea, narcolepsy, restless leg syndrome, and insomnia.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('sleep-lutz')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Children's Sleep Lab South Tampa Modal -->
+    <div id="sleep-tampa-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('sleep-tampa')">&times;</span>
+            <div class="modal-header">
+                <h2>Children's Sleep Lab - South Tampa</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Sleep Disorders Center</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 508 S Habana Ave, Suite 340, Tampa, FL 33609</p>
+                <p><strong>Phone:</strong> (813) 874-3500</p>
+                <p><strong>Website:</strong> <a href="https://childrenssleeplab.com/locations/" target="_blank">childrenssleeplab.com</a></p>
+                <p><strong>Area:</strong> South Tampa (Hillsborough County)</p>
+                
+                <h4>Services</h4>
+                <p>Pediatric Sleep Disorders, Overnight Sleep Studies</p>
+                
+                <h4>Description</h4>
+                <p>Pediatric sleep diagnostics and consultations specializing in treating sleep apnea, parasomnias, and insomnia in children. Comfortable environment for overnight sleep studies.</p>
+                
+                <h4>Additional Information</h4>
+                <p>South Tampa location specializing in child sleep consultations.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('sleep-tampa')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dr. Nalin Patel Modal -->
+    <div id="dr-patel-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('dr-patel')">&times;</span>
+            <div class="modal-header">
+                <h2>Dr. Nalin Patel - Tampa ENT & Allergy</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Pediatric Allergist</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 26732 Wesley Chapel Blvd, Wesley Chapel, FL 33544</p>
+                <p><strong>Phone:</strong> (813) 994-8900</p>
+                <p><strong>Website:</strong> <a href="https://www.tampaent.com/md-patel-ent-doctor-wesley-chapel-fl.html" target="_blank">tampaent.com</a></p>
+                <p><strong>Area:</strong> Wesley Chapel area (Pasco County)</p>
+                
+                <h4>Services</h4>
+                <p>Pediatric Allergy Testing, Immunotherapy, Gentle Treatment Alternatives</p>
+                
+                <h4>Description</h4>
+                <p>Board-certified ENT and allergist offering pediatric allergy testing and management. Known for empathetic care, clear explanations, and providing gentle alternatives to allergy shots.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Highly recommended for his compassionate approach and taking the time to listen to parents' concerns.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('dr-patel')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dr. Norma López-Molina Modal -->
+    <div id="dr-lopez-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('dr-lopez')">&times;</span>
+            <div class="modal-header">
+                <h2>Dr. Norma López-Molina - Evara Health</h2>
+                <span class="resource-type health" style="margin-top: 5px;">Pediatrician</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Address:</strong> 247 S Huey Ave, Tarpon Springs, FL 34689</p>
+                <p><strong>Phone:</strong> (727) 824-8181</p>
+                <p><strong>Website:</strong> <a href="https://evarahealth.org/provider/norma-lopez-molina-md/" target="_blank">evarahealth.org</a></p>
+                <p><strong>Area:</strong> Dunedin/Tarpon Springs (Pinellas County)</p>
+                
+                <h4>Services</h4>
+                <p>General Pediatrics, Compassionate Parent Communication, Preventive Care</p>
+                
+                <h4>Description</h4>
+                <p>Experienced pediatrician providing comprehensive and preventive child healthcare. Known for empathetic communication, timely referrals, and attentive listening to parents' concerns.</p>
+                
+                <h4>Additional Information</h4>
+                <p>Highly recommended by parents for attentiveness, empathy, and thorough child care management.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('dr-lopez')">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ad Banner -->
+    <section class="container">
+        <div class="ad-banner ad-horizontal">
+            <div>
+                <div class="ad-text">ADVERTISING SPACE</div>
+                <p>Horizontal banner (970x150)</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                    </div>
+                    <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                        </a>
+                        <a href="#" class="social-icon" title="Pinterest">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Main Links Column -->
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Directory</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Advertise with us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources Column -->
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Parenting Guides</a></li>
+                        <li><a href="#">Local Services</a></li>
+                        <li><a href="#">Support Groups</a></li>
+                        <li><a href="#">Events Calendar</a></li>
+                        <li><a href="#">Crisis Resources</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Column -->
+                <div class="footer-subscribe">
+                    <h3>Join Our Community</h3>
+                    <p>Sign up for our newsletter to receive weekly parenting tips, local events, and exclusive resources.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </form>
+                    <p style="margin-top: 15px; font-size: 12px;">By subscribing, you agree to our Privacy Policy and consent to receive updates from The Parent List.</p>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+                

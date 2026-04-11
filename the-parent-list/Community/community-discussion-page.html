@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Community Discussion</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .btn-outline {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid var(--color-primary);
+            background-color: transparent;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        .user-nav {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark);
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--color-primary);
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 1000;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .user-nav:hover .user-dropdown {
+            display: block;
+        }
+        
+        .user-dropdown-item {
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            color: var(--color-dark);
+            transition: background-color 0.3s;
+        }
+        
+        .user-dropdown-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .user-dropdown-item.logout {
+            border-top: 1px solid #eee;
+            color: #f44336;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 50px 0;
+        }
+        
+        /* Discussion Layout */
+        .discussion-layout {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .discussion-main {
+            flex: 3;
+        }
+        
+        .discussion-sidebar {
+            flex: 1;
+        }
+        
+        /* Discussion Card */
+        .discussion-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .discussion-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .discussion-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .discussion-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            border: 2px solid var(--color-primary);
+        }
+        
+        .discussion-user {
+            font-weight: bold;
+        }
+        
+        .discussion-time {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .discussion-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .discussion-group {
+            font-size: 14px;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+        
+        .discussion-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .discussion-tag {
+            background-color: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--color-dark);
+        }
+        
+        .discussion-body {
+            padding: 20px;
+        }
+        
+        .discussion-content p {
+            margin-bottom: 15px;
+        }
+        
+        .discussion-actions {
+            display: flex;
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            gap: 20px;
+        }
+        
+        .action-button {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .action-button:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .action-button.active {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+        
+        /* Comments Section */
+        .comments-section {
+            margin-top: 30px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .sort-options {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .sort-option {
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .sort-option.active {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+        
+        .comment-form {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .comment-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+        
+        .comment-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .comment-options {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .comment-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        /* Comment Items */
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .comment-item {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        .comment-header {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .comment-meta {
+            flex: 1;
+        }
+        
+        .comment-user {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .comment-time {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .comment-content {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+        }
+        
+        .comment-action {
+            color: #777;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .comment-action:hover {
+            color: var(--color-primary);
+        }
+        
+        .reply-form {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+        
+        .reply-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        
+        /* Replies */
+        .replies {
+            margin-top: 20px;
+            margin-left: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .reply-item {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .reply-header {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .reply-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        
+        .reply-meta {
+            flex: 1;
+        }
+        
+        .reply-user {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+        
+        .reply-time {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .reply-content {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .reply-actions {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+        }
+        
+        .reply-action {
+            color: #777;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .reply-action:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Reaction Buttons */
+        .reaction-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .reaction-button {
+            background-color: #f5f5f5;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .reaction-button:hover {
+            background-color: #eee;
+        }
+        
+        .reaction-button.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .widget-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .group-info {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .group-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            margin-right: 15px;
+        }
+        
+        .group-meta h3 {
+            margin-bottom: 5px;
+        }
+        
+        .group-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .group-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: var(--color-primary);
+            font-size: 18px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Similar Discussions */
+        .similar-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .similar-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .similar-item-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .similar-item-content h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .similar-item-meta {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Ad Spaces */
+        .ad-banner {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px dashed #ccc;
+            color: #777;
+            margin: 50px 0;
+            width: 100%;
+        }
+        
+        .ad-horizontal {
+            height: 150px;
+        }
+        
+        .ad-text {
+            font-size: 16px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: transparent;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 14px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+        
+        .footer-disclaimer {
+          font-size: 12px;
+          font-style: italic;
+          color: white;
+          margin-top: 10px;
+          text-align: center;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .discussion-layout {
+                flex-direction: column;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Directory</a></li>
+                        <li><a href="#" style="color: var(--color-primary);">Community</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- User Navigation -->
+                <div class="user-nav">
+                    <div class="user-avatar">SJ</div>
+                    <div class="user-dropdown">
+                        <a href="#" class="user-dropdown-item">My Profile</a>
+                        <a href="#" class="user-dropdown-item">My Groups</a>
+                        <a href="#" class="user-dropdown-item">Saved Resources</a>
+                        <a href="#" class="user-dropdown-item">Messages</a>
+                        <a href="#" class="user-dropdown-item">Account Settings</a>
+                        <a href="#" class="user-dropdown-item logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="discussion-layout">
+                <div class="discussion-main">
+                    <!-- Discussion Card -->
+                    <div class="discussion-card">
+                        <div class="discussion-header">
+                            <div class="discussion-meta">
+                                <div class="discussion-avatar">AM</div>
+                                <div>
+                                    <div class="discussion-user">Ana Martinez</div>
+                                    <div class="discussion-time">Posted 5 hours ago</div>
+                                </div>
+                            </div>
+                            
+                            <div class="discussion-group">
+                                <span>Posted in: </span>
+                                <a href="#" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">Neurodiverse Parenting</a>
+                            </div>
+                            
+                            <h1 class="discussion-title">Navigating the school system with a newly diagnosed ADHD child</h1>
+                            
+                            <div class="discussion-tags">
+                                <span class="discussion-tag">ADHD</span>
+                                <span class="discussion-tag">School Support</span>
+                                <span class="discussion-tag">IEP</span>
+                                <span class="discussion-tag">Advocacy</span>
+                                <span class="discussion-tag">Elementary School</span>
+                            </div>
+                        </div>
+                        
+                        <div class="discussion-body">
+                            <div class="discussion-content">
+                                <p>Hi everyone,</p>
+                                
+                                <p>My 8-year-old son was recently diagnosed with ADHD (primarily inattentive type), and I'm feeling overwhelmed about how to make sure he gets the right support at school. His third-grade teacher has been sending home notes about him "not paying attention" and "not completing work," which now makes so much more sense given the diagnosis.</p>
+                                
+                                <p>I'm not sure where to start with requesting accommodations. Do I need to push for an IEP, or is a 504 plan more appropriate? What specific accommodations have worked for your children with similar challenges? He struggles most with staying focused during independent work time and transitions between activities.</p>
+                                
+                                <p>I have a meeting scheduled with the school next week, and I want to go in prepared. I've heard so many stories about parents having to fight for appropriate support, and I want to be an effective advocate from the beginning.</p>
+                                
+                                <p>Any advice on navigating the system, specific accommodations to request, or what documentation I should bring to the meeting would be so appreciated!</p>
+                                
+                                <p>Thank you,<br>Ana</p>
+                            </div>
+                            
+                            <div class="reaction-buttons">
+                                <button class="reaction-button">👍 23</button>
+                                <button class="reaction-button">❤️ 12</button>
+                                <button class="reaction-button">🙏 15</button>
+                                <button class="reaction-button">💯 4</button>
+                                <button class="reaction-button">➕ Add Reaction</button>
+                            </div>
+                        </div>
+                        
+                        <div class="discussion-actions">
+                            <button class="action-button">
+                                <span>💬</span>
+                                <span>18 Comments</span>
+                            </button>
+                            <button class="action-button">
+                                <span>🔖</span>
+                                <span>Save</span>
+                            </button>
+                            <button class="action-button">
+                                <span>🔗</span>
+                                <span>Share</span>
+                            </button>
+                            <button class="action-button">
+                                <span>⚠️</span>
+                                <span>Report</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Comments Section -->
+                    <div class="comments-section">
+                        <div class="section-header">
+                            <h2>Comments (18)</h2>
+                            <div class="sort-options">
+                                <div class="sort-option active">Newest</div>
+                                <div class="sort-option">Oldest</div>
+                                <div class="sort-option">Most Liked</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comment Form -->
+                        <div class="comment-form">
+                            <textarea class="comment-input" placeholder="Write your comment here..."></textarea>
+                            <div class="comment-actions">
+                                <div class="comment-options">
+                                    <div class="comment-option">
+                                        <span>📎</span>
+                                        <span>Attach</span>
+                                    </div>
+                                    <div class="comment-option">
+                                        <span>🔗</span>
+                                        <span>Link</span>
+                                    </div>
+                                    <div class="comment-option">
+                                        <span>😊</span>
+                                        <span>Emoji</span>
+                                    </div>
+                                </div>
+                                <button class="btn">Post Comment</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Comment List -->
+                        <div class="comment-list">
+                            <!-- Comment 1 -->
+                            <div class="comment-item">
+                                <div class="comment-header">
+                                    <div class="comment-avatar">LR</div>
+                                    <div class="comment-meta">
+                                        <div class="comment-user">Laura Rodriguez</div>
+                                        <div class="comment-time">4 hours ago</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="comment-content">
+                                    <p>Hi Ana, I've been exactly where you are! For my son (now 12, diagnosed at 7), we started with a 504 plan and later moved to an IEP when we realized he needed more specialized support.</p>
+                                    
+                                    <p>For your meeting, bring:</p>
+                                    <ul>
+                                        <li>A copy of the diagnosis and any evaluations</li>
+                                        <li>A list of specific challenges your son is facing</li>
+                                        <li>Ideas for accommodations (see below)</li>
+                                    </ul>
+                                    
+                                    <p>Accommodations that helped my son:</p>
+                                    <ul>
+                                        <li>Preferential seating (front of room, away from distractions)</li>
+                                        <li>Breaking assignments into smaller chunks</li>
+                                        <li>Visual schedule for transitions</li>
+                                        <li>Movement breaks (being allowed to stand/stretch)</li>
+                                        <li>Extra time for assignments and tests</li>
+                                        <li>Check-ins during independent work</li>
+                                    </ul>
+                                    
+                                    <p>Trust your instincts and don't be afraid to advocate firmly but respectfully. Remember that the school should be your partner in this journey!</p>
+                                </div>
+                                
+                                <div class="comment-actions">
+                                    <div class="comment-action" onclick="toggleLike(this)">
+                                        <span>👍</span>
+                                        <span>14</span>
+                                    </div>
+                                    <div class="comment-action" onclick="toggleReplyForm('reply-form-1')">
+                                        <span>💬</span>
+                                        <span>Reply</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Reply Form -->
+                                <div class="reply-form" id="reply-form-1">
+                                    <textarea class="reply-input" placeholder="Write your reply..."></textarea>
+                                    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                                        <button class="btn-outline btn-sm" onclick="toggleReplyForm('reply-form-1')">Cancel</button>
+                                        <button class="btn btn-sm">Post Reply</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Replies -->
+                                <div class="replies">
+                                    <div class="reply-item">
+                                        <div class="reply-header">
+                                            <div class="reply-avatar">AM</div>
+                                            <div class="reply-meta">
+                                                <div class="reply-user">Ana Martinez</div>
+                                                <div class="reply-time">3 hours ago</div>
+                                            </div>
+                                        </div>
+                                        <div class="reply-content">
+                                            <p>Thank you so much for this detailed response! This is exactly what I needed. I really like the idea of breaking assignments into smaller chunks - that seems like it would really help him. Do you find that your son's teachers were generally open to implementing these accommodations?</p>
+                                        </div>
+                                        <div class="reply-actions">
+                                            <div class="reply-action" onclick="toggleLike(this)">
+                                                <span>👍</span>
+                                                <span>3</span>
+                                            </div>
+                                            <div class="reply-action">
+                                                <span>💬</span>
+                                                <span>Reply</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="reply-item">
+                                        <div class="reply-header">
+                                            <div class="reply-avatar">LR</div>
+                                            <div class="reply-meta">
+                                                <div class="reply-user">Laura Rodriguez</div>
+                                                <div class="reply-time">2 hours ago</div>
+                                            </div>
+                                        </div>
+                                        <div class="reply-content">
+                                            <p>Most teachers were very cooperative once they understood these weren't just "preferences" but necessary supports. That's why documentation is so important. Having everything in the 504/IEP means they're legally required to implement the accommodations. Don't hesitate to request follow-up meetings if you notice things aren't being followed!</p>
+                                        </div>
+                                        <div class="reply-actions">
+                                            <div class="reply-action" onclick="toggleLike(this)">
+                                                <span>👍</span>
+                                                <span>5</span>
+                                            </div>
+                                            <div class="reply-action">
+                                                <span>💬</span>
+                                                <span>Reply</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Comment 2 -->
+                            <div class="comment-item">
+                                <div class="comment-header">
+                                    <div class="comment-avatar">JT</div>
+                                    <div class="comment-meta">
+                                        <div class="comment-user">James Thompson</div>
+                                        <div class="comment-time">3 hours ago</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="comment-content">
+                                    <p>As a special education teacher, I'd recommend starting with a 504 plan since your son's diagnosis is recent. A 504 can be implemented more quickly, while an IEP requires more extensive evaluation. You can always transition to an IEP later if needed.</p>
+                                    
+                                    <p>One accommodation I've seen work wonders for inattentive ADHD students is the use of a visual timer during independent work. It helps them chunk their time and stay focused on completing one task. Also, consider asking for a "check-in/check-out" system where the teacher briefly checks in with your son at the beginning of the day to review expectations and at the end to celebrate successes.</p>
+                                </div>
+                                
+                                <div class="comment-actions">
+                                    <div class="comment-action" onclick="toggleLike(this)">
+                                        <span>👍</span>
+                                        <span>9</span>
+                                    </div>
+                                    <div class="comment-action" onclick="toggleReplyForm('reply-form-2')">
+                                        <span>💬</span>
+                                        <span>Reply</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Reply Form -->
+                                <div class="reply-form" id="reply-form-2">
+                                    <textarea class="reply-input" placeholder="Write your reply..."></textarea>
+                                    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                                        <button class="btn-outline btn-sm" onclick="toggleReplyForm('reply-form-2')">Cancel</button>
+                                        <button class="btn btn-sm">Post Reply</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- No replies yet -->
+                            </div>
+                            
+                            <!-- Comment 3 -->
+                            <div class="comment-item">
+                                <div class="comment-header">
+                                    <div class="comment-avatar">ED</div>
+                                    <div class="comment-meta">
+                                        <div class="comment-user">Emily Davis</div>
+                                        <div class="comment-time">2 hours ago</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="comment-content">
+                                    <p>Hi Ana! I wanted to share a resource that was incredibly helpful for me when navigating the special education system for my daughter. The book "Wrightslaw: From Emotions to Advocacy" helped me understand the legal framework and how to be an effective advocate. There's also a great website called Understood.org with specific guidance for ADHD accommodations.</p>
+                                    
+                                    <p>One thing I wish I'd known early on is to get everything in writing. After meetings, send a follow-up email summarizing what was discussed and agreed upon. This creates a paper trail that can be very important if there are any issues with implementation.</p>
+                                </div>
+                                
+                                <div class="comment-actions">
+                                    <div class="comment-action" onclick="toggleLike(this)">
+                                        <span>👍</span>
+                                        <span>7</span>
+                                    </div>
+                                    <div class="comment-action" onclick="toggleReplyForm('reply-form-3')">
+                                        <span>💬</span>
+                                        <span>Reply</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Reply Form -->
+                                <div class="reply-form" id="reply-form-3">
+                                    <textarea class="reply-input" placeholder="Write your reply..."></textarea>
+                                    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                                        <button class="btn-outline btn-sm" onclick="toggleReplyForm('reply-form-3')">Cancel</button>
+                                        <button class="btn btn-sm">Post Reply</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- No replies yet -->
+                            </div>
+                            
+                            <!-- Load More Comments Button -->
+                            <button class="btn-outline" style="width: 100%; margin-top: 20px;">Load More Comments</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="discussion-sidebar">
+                    <!-- Group Info Widget -->
+                    <div class="sidebar-widget">
+                        <div class="group-info">
+                            <div class="group-avatar">🧩</div>
+                            <div class="group-meta">
+                                <h3>Neurodiverse Parenting</h3>
+                                <div style="font-size: 14px; color: #777;">648 members</div>
+                            </div>
+                        </div>
+                        
+                        <p style="margin-bottom: 20px;">Support community for parents of children with ADHD, autism, sensory processing, and other neurodiverse conditions.</p>
+                        
+                        <div class="group-stats">
+                            <div class="group-stat">
+                                <div class="stat-value">87</div>
+                                <div class="stat-label">Topics</div>
+                            </div>
+                            <div class="group-stat">
+                                <div class="stat-value">426</div>
+                                <div class="stat-label">Posts</div>
+                            </div>
+                            <div class="group-stat">
+                                <div class="stat-value">Daily</div>
+                                <div class="stat-label">Activity</div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn" style="width: 100%; margin-top: 20px;">Visit Group</button>
+                    </div>
+                    
+                    <!-- Similar Discussions Widget -->
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Similar Discussions</h3>
+                        
+                        <div class="similar-item">
+                            <div class="similar-item-icon">📝</div>
+                            <div class="similar-item-content">
+                                <h4>Experience with 504 vs IEP for ADHD child</h4>
+                                <div class="similar-item-meta">18 comments • 2 days ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="similar-item">
+                            <div class="similar-item-icon">📝</div>
+                            <div class="similar-item-content">
+                                <h4>Teacher not following accommodations - what can I do?</h4>
+                                <div class="similar-item-meta">32 comments • 1 week ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="similar-item">
+                            <div class="similar-item-icon">📝</div>
+                            <div class="similar-item-content">
+                                <h4>Best ADHD accommodations for elementary students</h4>
+                                <div class="similar-item-meta">41 comments • 2 weeks ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="similar-item">
+                            <div class="similar-item-icon">📝</div>
+                            <div class="similar-item-content">
+                                <h4>Resources for parents new to ADHD diagnosis</h4>
+                                <div class="similar-item-meta">24 comments • 3 weeks ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ad Space -->
+                    <div style="background-color: #f0f0f0; border-radius: 10px; height: 250px; margin-top: 30px; text-align: center; display: flex; align-items: center; justify-content: center; border: 1px dashed #ccc;">
+                        <div>
+                            <div style="font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: #777; margin-bottom: 5px;">ADVERTISING SPACE</div>
+                            <p style="color: #777;">Square banner (300x250)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Ad Banner -->
+    <section class="container">
+        <div class="ad-banner ad-horizontal">
+            <div>
+                <div class="ad-text">ADVERTISING SPACE</div>
+                <p>Horizontal banner (970x150)</p>
+            </div>
+        </div>
+    </section>
+    
+          <!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- About Column -->
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                    </a>
+                    <a href="#" class="social-icon" title="Pinterest">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Main Links Column -->
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Advertise with us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Resources Column -->
+            <div class="footer-links">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Community Guidelines</a></li>
+                    <li><a href="#">DMCA Copyright Policy</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+            
+            <!-- Newsletter Column -->
+            <div class="footer-subscribe">
+                <h3>Join Our Community</h3>
+                <p>Sign up for our newsletter to receive weekly parenting tips, local events, and exclusive resources.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 12px;">By subscribing, you agree to our Privacy Policy and consent to receive updates from The Parent List.</p>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.</p>
+            <p class="footer-disclaimer">
+                The content provided by The Parent List is for informational purposes only and is not a substitute for professional advice, diagnosis, or treatment.
+            </p>
+        </div>
+    </div>
+</footer>
+
+
+
+    
+    <script>
+        // Toggle like functionality
+        function toggleLike(element) {
+            element.classList.toggle('active');
+            
+            // Get the current count
+            const countElement = element.querySelector('span:last-child');
+            let count = parseInt(countElement.innerText);
+            
+            // Update the count based on active state
+            if (element.classList.contains('active')) {
+                count += 1;
+            } else {
+                count -= 1;
+            }
+            
+            // Update the displayed count
+            countElement.innerText = count;
+        }
+        
+        // Toggle reply form visibility
+        function toggleReplyForm(formId) {
+            const form = document.getElementById(formId);
+            if (form.style.display === 'block') {
+                form.style.display = 'none';
+            } else {
+                form.style.display = 'block';
+            }
+        }
+        
+        // Sort options functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sortOptions = document.querySelectorAll('.sort-option');
+            
+            sortOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    sortOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Here you would typically call a function to re-sort the comments
+                    // For now, we'll just simulate this with an alert
+                    alert('Comments would be sorted by: ' + this.innerText);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

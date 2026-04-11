@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Admin Panel</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .btn-primary {
+            background-color: var(--color-primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #3db0ac;
+        }
+        
+        .btn-success {
+            background-color: var(--color-success);
+        }
+        
+        .btn-success:hover {
+            background-color: #335e53;
+        }
+        
+        .btn-warning {
+            background-color: var(--color-warning);
+        }
+        
+        .btn-warning:hover {
+            background-color: #974963;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        /* Admin Layout */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 250px;
+            background-color: white;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .admin-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-sidebar-header img {
+            height: 50px;
+        }
+        
+        .admin-sidebar-user {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .admin-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-section {
+            margin-bottom: 10px;
+        }
+        
+        .menu-section-title {
+            padding: 10px 20px;
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--color-dark);
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .menu-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .menu-item.active {
+            background-color: #f5f5f5;
+            border-left: 3px solid var(--color-primary);
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+        
+        .menu-icon {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .admin-header {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-title h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .breadcrumbs {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .breadcrumbs a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Admin Cards */
+        .admin-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-card {
+            background-color: white;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .admin-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .admin-card-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .admin-card-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(78, 198, 194, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            font-size: 20px;
+        }
+        
+        .admin-card-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .admin-card-label {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .section-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        /* Tabs */
+        .tab-navigation {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .tab-item.active {
+            color: var(--color-primary);
+        }
+        
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(78, 198, 194, 0.1);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23777' viewBox='0 0 16 16'%3E%3Cpath d='M8 9.5a.5.5 0 0 1-.35-.15l-4-4a.5.5 0 0 1 .7-.7L8 8.29l3.65-3.64a.5.5 0 0 1 .7.7l-4 4a.5.5 0 0 1-.35.15z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 35px;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .form-check input {
+            margin-right: 10px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Markdown Editor */
+        .markdown-editor {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .markdown-toolbar {
+            display: flex;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .toolbar-button {
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            margin-right: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        .toolbar-button:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .toolbar-divider {
+            width: 1px;
+            height: 20px;
+            background-color: #ddd;
+            margin: 0 10px;
+        }
+        
+        .markdown-content {
+            display: flex;
+            min-height: 400px;
+        }
+        
+        .markdown-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            resize: none;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .markdown-preview {
+            flex: 1;
+            padding: 15px;
+            border-left: 1px solid #ddd;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        th {
+            font-weight: 600;
+            color: #555;
+            background-color: #f9f9f9;
+        }
+        
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-published {
+            background-color: rgba(62, 101, 90, 0.1);
+            color: var(--color-success);
+        }
+        
+        .status-draft {
+            background-color: rgba(119, 119, 119, 0.1);
+            color: #777;
+        }
+        
+        .status-pending {
+            background-color: rgba(209, 116, 86, 0.1);
+            color: var(--color-accent);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .pagination-item {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--color-dark);
+        }
+        
+        .pagination-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .pagination-item.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Media Uploader */
+        .media-uploader {
+            border: 2px dashed #ddd;
+            padding: 30px;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .media-uploader:hover {
+            border-color: var(--color-primary);
+        }
+        
+        .media-uploader-icon {
+            font-size: 36px;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+        
+        .media-uploader-text {
+            margin-bottom: 15px;
+            color: #777;
+        }
+        
+        .media-library {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .media-item {
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .media-thumbnail {
+            height: 100px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            position: relative;
+        }
+        
+        .media-item-actions {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .media-item:hover .media-item-actions {
+            opacity: 1;
+        }
+        
+        .media-item-button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .media-info {
+            padding: 10px;
+            font-size: 12px;
+        }
+        
+        .media-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 3px;
+        }
+        
+        .media-type {
+            color: #777;
+        }
+        
+        /* Analytics Panel */
+        .analytics-period {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .period-button {
+            padding: 8px 15px;
+            border-radius: 30px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .period-button.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        .chart-container {
+            height: 300px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                width: 70px;
+                overflow: visible;
+            }
+            
+            .admin-sidebar-header img {
+                height: 30px;
+            }
+            
+            .admin-sidebar-user {
+                justify-content: center;
+                padding: 10px;
+            }
+            
+            .user-info {
+                display: none;
+            }
+            
+            .menu-section-title {
+                height: 20px;
+                padding: 0;
+                overflow: hidden;
+            }
+            
+            .menu-item {
+                padding: 15px 0;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                font-size: 12px;
+            }
+            
+            .menu-icon {
+                margin-right: 0;
+                margin-bottom: 5px;
+                font-size: 18px;
+            }
+            
+            .admin-main {
+                margin-left: 70px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .markdown-content {
+                flex-direction: column;
+            }
+            
+            .markdown-input, .markdown-preview {
+                min-height: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .admin-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-header .btn {
+                margin-top: 10px;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+            </div>
+            
+            <div class="admin-sidebar-user">
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+            </div>
+            
+            <div class="admin-menu">
+                <div class="menu-section">
+                    <div class="menu-section-title">Main</div>
+                    <a href="#" class="menu-item active">
+                        <span class="menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-section-title">Content</div>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">📝</span>
+                        <span>Blog</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">📂</span>
+                        <span>Directory</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">🖼️</span>
+                        <span>Media</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-section-title">Marketing</div>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">📢</span>
+                        <span>Advertising</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">📈</span>
+                        <span>Analytics</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-section-title">Users</div>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">👥</span>
+                        <span>Users</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">🔒</span>
+                        <span>Permissions</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-section-title">Settings</div>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">⚙️</span>
+                        <span>General</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <span class="menu-icon">🔔</span>
+                        <span>Notifications</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="admin-main">
+            <div class="admin-header">
+                <div class="admin-title">
+                    <h1>Dashboard</h1>
+                    <div class="breadcrumbs">
+                        <a href="#">Home</a> &gt; Dashboard
+                    </div>
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="btn btn-outline">Need Help?</button>
+                    <button class="btn">New Content</button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Overview -->
+            <div class="admin-cards">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3 class="admin-card-title">Blog Posts</h3>
+                        <div class="admin-card-icon">📝</div>
+                    </div>
+                    <div class="admin-card-value">24</div>
+                    <div class="admin-card-label">Total Articles</div>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3 class="admin-card-title">Directory Listings</h3>
+                        <div class="admin-card-icon">📂</div>
+                    </div>
+                    <div class="admin-card-value">156</div>
+                    <div class="admin-card-label">Total Resources</div>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3 class="admin-card-title">Media Files</h3>
+                        <div class="admin-card-icon">🖼️</div>
+                    </div>
+                    <div class="admin-card-value">87</div>
+                    <div class="admin-card-label">Images & Attachments</div>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3 class="admin-card-title">Registered Users</h3>
+                        <div class="admin-card-icon">👥</div>
+                    </div>
+                    <div class="admin-card-value">243</div>
+                    <div class="admin-card-label">Active Accounts</div>
+                </div>
+            </div>
+            
+            <!-- Quick Access Tabs -->
+            <div class="content-section">
+                <div class="tab-navigation">
+                    <div class="tab-item active" data-tab="blog">Blog Management</div>
+                    <div class="tab-item" data-tab="directory">Directory Management</div>
+                    <div class="tab-item" data-tab="advertising">Advertising</div>
+                    <div class="tab-item" data-tab="users">User Management</div>
+                </div>
+                
+                <!-- Blog Management Tab -->
+                <div class="tab-content active" id="blog-content">
+                    <div class="section-header">
+                        <h3 class="section-title">Recent Blog Posts</h3>
+                        <button class="btn">New Article</button>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Author</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>The Impact of Quality Time on Children's Emotional Development</td>
+                                        <td>Mental Health</td>
+                                        <td>Dr. Elena Sanchez</td>
+                                        <td>April 5, 2025</td>
+                                        <td><span class="status-badge status-published">Published</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>10 Strategies to Soothe a Baby with Colic That Actually Work</td>
+                                        <td>Babies</td>
+                                        <td>Maria Gonzalez</td>
+                                        <td>April 3, 2025</td>
+                                        <td><span class="status-badge status-published">Published</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>How to Talk to Your Children About Difficult Emotions</td>
+                                        <td>Mental Health</td>
+                                        <td>Dr. Carlos Ramirez</td>
+                                        <td>April 1, 2025</td>
+                                        <td><span class="status-badge status-published">Published</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Navigating the School System with a Child on the Autism Spectrum</td>
+                                        <td>Special Needs</td>
+                                        <td>Ana Martinez</td>
+                                        <td>March 28, 2025</td>
+                                        <td><span class="status-badge status-draft">Draft</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5 Outdoor Activities for Kids in Tampa's Summer Heat</td>
+                                        <td>Activities</td>
+                                        <td>Laura Nunez</td>
+                                        <td>March 25, 2025</td>
+                                        <td><span class="status-badge status-pending">Pending Review</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="pagination">
+                            <a href="#" class="pagination-item active">1</a>
+                            <a href="#" class="pagination-item">2</a>
+                            <a href="#" class="pagination-item">3</a>
+                            <span class="pagination-item">...</span>
+                            <a href="#" class="pagination-item">10</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Article Editor Modal -->
+                    <div class="modal-overlay" id="article-editor-modal">
+                        <div class="modal" style="max-width: 900px;">
+                            <div class="modal-header">
+                                <h3 class="modal-title">New Article</h3>
+                                <button class="modal-close">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="user-status">Status</label>
+                                    <select id="user-status" class="form-control">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="pending">Pending Approval</option>
+                                        <option value="suspended">Suspended</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-outline">Cancel</button>
+                                <button class="btn">Save User</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Media Library Modal -->
+            <div class="modal-overlay" id="media-library-modal">
+                <div class="modal" style="max-width: 900px;">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Media Library</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="media-uploader">
+                            <div class="media-uploader-icon">🖼️</div>
+                            <div class="media-uploader-text">Drag and drop files here or click to browse</div>
+                            <button class="btn btn-outline">Upload New Media</button>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                            <div>
+                                <select class="form-control" style="width: 150px;">
+                                    <option value="all">All Media Items</option>
+                                    <option value="image">Images</option>
+                                    <option value="document">Documents</option>
+                                </select>
+                            </div>
+                            <div>
+                                <input type="text" class="form-control" placeholder="Search media..." style="width: 250px;">
+                            </div>
+                        </div>
+                        
+                        <div class="media-library">
+                            <!-- Media Item 1 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Image 1
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">family-photo-1.jpg</div>
+                                    <div class="media-type">JPG • 1.2 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 2 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Image 2
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">resource-image.png</div>
+                                    <div class="media-type">PNG • 0.8 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 3 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    PDF
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">parenting-guide.pdf</div>
+                                    <div class="media-type">PDF • 2.5 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 4 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Image 3
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">blog-header.jpg</div>
+                                    <div class="media-type">JPG • 1.5 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 5 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Image 4
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">event-flyer.jpg</div>
+                                    <div class="media-type">JPG • 0.9 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 6 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Word
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">resources-list.docx</div>
+                                    <div class="media-type">DOCX • 0.3 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 7 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Image 5
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">logo-large.png</div>
+                                    <div class="media-type">PNG • 0.5 MB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Media Item 8 -->
+                            <div class="media-item">
+                                <div class="media-thumbnail">
+                                    Image 6
+                                    <div class="media-item-actions">
+                                        <button class="media-item-button">👁️</button>
+                                        <button class="media-item-button">✏️</button>
+                                        <button class="media-item-button">🗑️</button>
+                                    </div>
+                                </div>
+                                <div class="media-info">
+                                    <div class="media-name">banner-ad.jpg</div>
+                                    <div class="media-type">JPG • 0.7 MB</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pagination" style="margin-top: 20px;">
+                            <a href="#" class="pagination-item active">1</a>
+                            <a href="#" class="pagination-item">2</a>
+                            <a href="#" class="pagination-item">3</a>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline">Cancel</button>
+                        <button class="btn">Select</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab-item');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Show corresponding content
+                    const tabName = this.getAttribute('data-tab');
+                    document.getElementById(tabName + '-content').classList.add('active');
+                });
+            });
+            
+            // Modal functionality
+            const modalTriggers = document.querySelectorAll('[data-modal]');
+            
+            modalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal');
+                    document.getElementById(modalId).style.display = 'flex';
+                });
+            });
+            
+            const modalCloseButtons = document.querySelectorAll('.modal-close, .modal-overlay .btn-outline');
+            
+            modalCloseButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal-overlay');
+                    modal.style.display = 'none';
+                });
+            });
+            
+            // Prevent modal close when clicking inside the modal
+            const modals = document.querySelectorAll('.modal');
+            
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                });
+            });
+            
+            // Dynamic subcategory options based on category selection
+            const categorySelect = document.getElementById('resource-category');
+            const subcategorySelect = document.getElementById('resource-subcategory');
+            
+            if (categorySelect && subcategorySelect) {
+                categorySelect.addEventListener('change', function() {
+                    // Clear existing options
+                    subcategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+                    
+                    // Add new options based on selected category
+                    const selectedCategory = this.value;
+                    
+                    if (selectedCategory === 'health') {
+                        addSubcategories(['Medical Care', 'Mental Health', 'Therapies & Development', 'Nutrition', 'Dental Care']);
+                    } else if (selectedCategory === 'education') {
+                        addSubcategories(['Schools & Preschools', 'Alternative Education', 'Academic Support', 'Special Education', 'STEM Programs']);
+                    } else if (selectedCategory === 'activities') {
+                        addSubcategories(['Sports & Physical', 'Swimming Programs', 'Arts & Culture', 'Outdoor Activities', 'Camps & Classes']);
+                    } else if (selectedCategory === 'childcare') {
+                        addSubcategories(['Regular Services', 'Specialized Care', 'After School Programs', 'Cooperatives & Networks']);
+                    } else if (selectedCategory === 'support') {
+                        addSubcategories(['Economic Resources', 'Crisis Services', 'Family Type Support', 'Community Integration', 'Seasonal Assistance']);
+                    } else if (selectedCategory === 'professional') {
+                        addSubcategories(['Legal Advice', 'Family Finances', 'Home & Environment']);
+                    } else if (selectedCategory === 'experts') {
+                        addSubcategories(['Parental Consultants', 'Development Specialists', 'Health Professionals']);
+                    }
+                });
+                
+                // Function to add subcategories to the dropdown
+                function addSubcategories(subcategories) {
+                    subcategories.forEach(subcategory => {
+                        const option = document.createElement('option');
+                        option.value = subcategory.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, '-');
+                        option.textContent = subcategory;
+                        subcategorySelect.appendChild(option);
+                    });
+                }
+            }
+            
+            // Dynamic area options based on county selection
+            const countySelect = document.getElementById('resource-county');
+            const areaSelect = document.getElementById('resource-area');
+            
+            if (countySelect && areaSelect) {
+                countySelect.addEventListener('change', function() {
+                    // Clear existing options
+                    areaSelect.innerHTML = '<option value="">Select Area</option>';
+                    
+                    // Add new options based on selected county
+                    const selectedCounty = this.value;
+                    
+                    if (selectedCounty === 'hillsborough') {
+                        addAreas(['Tampa - Downtown/Channel District', 'Tampa - Tampa Heights', 'Tampa - Ybor City', 'Tampa - Seminole Heights', 'Tampa - West Tampa', 'Tampa - South Tampa', 'Tampa - New Tampa', 'Tampa - USF Area', 'Temple Terrace', 'Brandon', 'Riverview', 'Valrico', 'Plant City', 'Apollo Beach', 'Ruskin', 'Seffner', 'Lutz (Hillsborough)', 'Westchase', 'Carrollwood', 'Town \'N\' Country']);
+                    } else if (selectedCounty === 'pinellas') {
+                        addAreas(['St. Petersburg', 'Clearwater/Dunedin/Safety Harbor', 'Largo/Seminole', 'Pinellas Park', 'Tarpon Springs', 'Oldsmar/Palm Harbor']);
+                    } else if (selectedCounty === 'pasco') {
+                        addAreas(['Holiday/Trinity', 'New Port Richey', 'Port Richey/Hudson', 'Wesley Chapel/Zephyrhills', 'Land O\' Lakes', 'Dade City/San Antonio']);
+                    }
+                });
+                
+                // Function to add areas to the dropdown
+                function addAreas(areas) {
+                    areas.forEach(area => {
+                        const option = document.createElement('option');
+                        option.value = area.toLowerCase().replace(/[\s\'\/]/g, '-').replace(/\(|\)/g, '');
+                        option.textContent = area;
+                        areaSelect.appendChild(option);
+                    });
+                }
+            }
+            
+            // Markdown editor preview functionality
+            const markdownInput = document.querySelector('.markdown-input');
+            const markdownPreview = document.querySelector('.markdown-preview');
+            
+            if (markdownInput && markdownPreview) {
+                markdownInput.addEventListener('input', function() {
+                    // This is a simplified preview - in a real implementation, 
+                    // you would use a Markdown parsing library
+                    const text = this.value;
+                    
+                    // Very basic Markdown parsing for preview
+                    let html = text
+                        .replace(/# (.*?)$/gm, '<h1>$1</h1>')
+                        .replace(/## (.*?)$/gm, '<h2>$1</h2>')
+                        .replace(/### (.*?)$/gm, '<h3>$1</h3>')
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                        .replace(/\n/g, '<br>');
+                    
+                    markdownPreview.innerHTML = html || '<p>Preview will appear here...</p>';
+                });
+            }
+            
+            // Toolbar buttons functionality
+            const toolbarButtons = document.querySelectorAll('.toolbar-button');
+            
+            toolbarButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!markdownInput) return;
+                    
+                    const buttonText = this.textContent.trim();
+                    const start = markdownInput.selectionStart;
+                    const end = markdownInput.selectionEnd;
+                    const selectedText = markdownInput.value.substring(start, end);
+                    
+                    let insertText = '';
+                    
+                    // Handle different toolbar actions
+                    switch (buttonText) {
+                        case 'B':
+                            insertText = `**${selectedText || 'bold text'}**`;
+                            break;
+                        case 'I':
+                            insertText = `*${selectedText || 'italic text'}*`;
+                            break;
+                        case 'U':
+                            // Markdown doesn't have underline, but we can use HTML
+                            insertText = `<u>${selectedText || 'underlined text'}</u>`;
+                            break;
+                        case 'H1':
+                            insertText = `# ${selectedText || 'Heading 1'}`;
+                            break;
+                        case 'H2':
+                            insertText = `## ${selectedText || 'Heading 2'}`;
+                            break;
+                        case 'H3':
+                            insertText = `### ${selectedText || 'Heading 3'}`;
+                            break;
+                        case '• List':
+                            insertText = `- ${selectedText || 'List item'}`;
+                            break;
+                        case '1. List':
+                            insertText = `1. ${selectedText || 'List item'}`;
+                            break;
+                        case 'Quote':
+                            insertText = `> ${selectedText || 'Quoted text'}`;
+                            break;
+                        case 'Code':
+                            insertText = `\`${selectedText || 'code'}\``;
+                            break;
+                        case 'Link':
+                            insertText = `[${selectedText || 'link text'}](https://example.com)`;
+                            break;
+                        case 'Image':
+                            insertText = `![${selectedText || 'alt text'}](image-url.jpg)`;
+                            break;
+                        case 'Table':
+                            insertText = `| Header 1 | Header 2 |\n|----------|----------|\n| Cell 1   | Cell 2   |`;
+                            break;
+                    }
+                    
+                    if (insertText) {
+                        markdownInput.focus();
+                        document.execCommand('insertText', false, insertText);
+                        
+                        // Trigger preview update
+                        const event = new Event('input');
+                        markdownInput.dispatchEvent(event);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>user-email">Email Address</label>
+                                    <input type="email" id="user-email" class="form-control" placeholder="Enter email address">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="user-password">Password</label>
+                                        <input type="password" id="user-password" class="form-control" placeholder="Enter password">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="user-confirm-password">Confirm Password</label>
+                                        <input type="password" id="user-confirm-password" class="form-control" placeholder="Confirm password">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="user-role">Role</label>
+                                    <select id="user-role" class="form-control">
+                                        <option value="member">Member</option>
+                                        <option value="contributor">Contributor</option>
+                                        <option value="author">Author</option>
+                                        <option value="editor">Editor</option>
+                                        <option value="admin">Administrator</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="user-bio">Bio</label>
+                                    <textarea id="user-bio" class="form-control" placeholder="Enter user bio"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-title">Title</label>
+                                    <input type="text" id="article-title" class="form-control" placeholder="Enter article title">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="article-category">Category</label>
+                                        <select id="article-category" class="form-control">
+                                            <option value="">Select Category</option>
+                                            <option value="babies">Babies</option>
+                                            <option value="preschoolers">Preschoolers</option>
+                                            <option value="children">Children</option>
+                                            <option value="teenagers">Teenagers</option>
+                                            <option value="special-needs">Special Needs</option>
+                                            <option value="mental-health">Mental Health</option>
+                                            <option value="education">Education</option>
+                                            <option value="activities">Activities</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="article-author">Author</label>
+                                        <select id="article-author" class="form-control">
+                                            <option value="">Select Author</option>
+                                            <option value="admin">Admin User</option>
+                                            <option value="elena">Dr. Elena Sanchez</option>
+                                            <option value="maria">Maria Gonzalez</option>
+                                            <option value="carlos">Dr. Carlos Ramirez</option>
+                                            <option value="ana">Ana Martinez</option>
+                                            <option value="laura">Laura Nunez</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-excerpt">Excerpt</label>
+                                    <textarea id="article-excerpt" class="form-control" placeholder="Short description of the article"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Featured Image</label>
+                                    <div class="media-uploader">
+                                        <div class="media-uploader-icon">🖼️</div>
+                                        <div class="media-uploader-text">Drag and drop an image here or click to browse</div>
+                                        <button class="btn btn-outline">Select Image</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Content</label>
+                                    <div class="markdown-editor">
+                                        <div class="markdown-toolbar">
+                                            <button class="toolbar-button">B</button>
+                                            <button class="toolbar-button"><i>I</i></button>
+                                            <button class="toolbar-button"><u>U</u></button>
+                                            <div class="toolbar-divider"></div>
+                                            <button class="toolbar-button">H1</button>
+                                            <button class="toolbar-button">H2</button>
+                                            <button class="toolbar-button">H3</button>
+                                            <div class="toolbar-divider"></div>
+                                            <button class="toolbar-button">• List</button>
+                                            <button class="toolbar-button">1. List</button>
+                                            <button class="toolbar-button">Quote</button>
+                                            <button class="toolbar-button">Code</button>
+                                            <div class="toolbar-divider"></div>
+                                            <button class="toolbar-button">Link</button>
+                                            <button class="toolbar-button">Image</button>
+                                            <button class="toolbar-button">Table</button>
+                                        </div>
+                                        <div class="markdown-content">
+                                            <textarea class="markdown-input" placeholder="Write your content here using Markdown..."></textarea>
+                                            <div class="markdown-preview">
+                                                <h3>Preview</h3>
+                                                <p>Your formatted content will appear here as you type...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="article-tags">Tags</label>
+                                        <input type="text" id="article-tags" class="form-control" placeholder="Enter tags separated by commas">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="article-status">Status</label>
+                                        <select id="article-status" class="form-control">
+                                            <option value="draft">Draft</option>
+                                            <option value="pending">Pending Review</option>
+                                            <option value="published">Published</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-outline">Cancel</button>
+                                <button class="btn btn-success">Save Draft</button>
+                                <button class="btn">Publish</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Directory Management Tab -->
+                <div class="tab-content" id="directory-content">
+                    <div class="section-header">
+                        <h3 class="section-title">Resource Directory</h3>
+                        <button class="btn">Add New Resource</button>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Location</th>
+                                        <th>Type</th>
+                                        <th>Rating</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Comprehensive Child Therapy Center</td>
+                                        <td>Health & Wellness</td>
+                                        <td>Tampa - South Tampa</td>
+                                        <td>Service</td>
+                                        <td>★★★★★ (32)</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Valley Montessori Academy</td>
+                                        <td>Education</td>
+                                        <td>Tampa - New Tampa</td>
+                                        <td>School</td>
+                                        <td>★★★★☆ (18)</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Art and Movement for Little Ones</td>
+                                        <td>Activities</td>
+                                        <td>Multiple locations</td>
+                                        <td>Program</td>
+                                        <td>★★★★☆ (47)</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Family Food Bank</td>
+                                        <td>Support</td>
+                                        <td>Tampa - West Tampa</td>
+                                        <td>Free</td>
+                                        <td>★★★★★ (29)</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pediatric Developmental Specialists</td>
+                                        <td>Health & Wellness</td>
+                                        <td>St. Petersburg</td>
+                                        <td>Medical</td>
+                                        <td>★★★★☆ (15)</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="pagination">
+                            <a href="#" class="pagination-item active">1</a>
+                            <a href="#" class="pagination-item">2</a>
+                            <a href="#" class="pagination-item">3</a>
+                            <span class="pagination-item">...</span>
+                            <a href="#" class="pagination-item">10</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Directory Resource Form Modal -->
+                    <div class="modal-overlay" id="directory-resource-modal">
+                        <div class="modal" style="max-width: 800px;">
+                            <div class="modal-header">
+                                <h3 class="modal-title">Add New Resource</h3>
+                                <button class="modal-close">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="resource-name">Resource Name</label>
+                                    <input type="text" id="resource-name" class="form-control" placeholder="Enter resource name">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="resource-category">Category</label>
+                                        <select id="resource-category" class="form-control">
+                                            <option value="">Select Category</option>
+                                            <option value="health">Health & Wellness</option>
+                                            <option value="education">Education & Learning</option>
+                                            <option value="activities">Activities & Entertainment</option>
+                                            <option value="childcare">Childcare</option>
+                                            <option value="support">Family Support</option>
+                                            <option value="professional">Professional Services</option>
+                                            <option value="experts">Experts & Specialists</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="resource-subcategory">Subcategory</label>
+                                        <select id="resource-subcategory" class="form-control">
+                                            <option value="">Select Subcategory</option>
+                                            <option value="">-- Select a category first --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="resource-county">County</label>
+                                        <select id="resource-county" class="form-control">
+                                            <option value="">Select County</option>
+                                            <option value="hillsborough">Hillsborough County</option>
+                                            <option value="pinellas">Pinellas County</option>
+                                            <option value="pasco">Pasco County</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="resource-area">Area/Neighborhood</label>
+                                        <select id="resource-area" class="form-control">
+                                            <option value="">Select Area</option>
+                                            <option value="">-- Select a county first --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="resource-description">Description</label>
+                                    <textarea id="resource-description" class="form-control" placeholder="Enter resource description"></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="resource-address">Address</label>
+                                        <input type="text" id="resource-address" class="form-control" placeholder="Enter physical address">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="resource-website">Website</label>
+                                        <input type="text" id="resource-website" class="form-control" placeholder="Enter website URL">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="resource-phone">Phone Number</label>
+                                        <input type="text" id="resource-phone" class="form-control" placeholder="Enter phone number">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="resource-email">Email</label>
+                                        <input type="email" id="resource-email" class="form-control" placeholder="Enter email address">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="resource-image">Image</label>
+                                    <div class="media-uploader">
+                                        <div class="media-uploader-icon">🖼️</div>
+                                        <div class="media-uploader-text">Drag and drop an image here or click to browse</div>
+                                        <button class="btn btn-outline">Select Image</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="resource-type">Resource Type</label>
+                                        <select id="resource-type" class="form-control">
+                                            <option value="">Select Type</option>
+                                            <option value="medical">Medical</option>
+                                            <option value="educational">Educational</option>
+                                            <option value="activity">Activity</option>
+                                            <option value="service">Service</option>
+                                            <option value="program">Program</option>
+                                            <option value="free">Free Resource</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <div style="margin-top: 30px;">
+                                            <label class="form-check">
+                                                <input type="checkbox" id="resource-free"> 
+                                                This is a free resource
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-outline">Cancel</button>
+                                <button class="btn">Save Resource</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advertising Tab -->
+                <div class="tab-content" id="advertising-content">
+                    <div class="section-header">
+                        <h3 class="section-title">Advertising Settings</h3>
+                        <button class="btn">Save Changes</button>
+                    </div>
+                    
+                    <div class="section-content">
+                        <h4>Google AdSense Integration</h4>
+                        <div class="form-group">
+                            <label for="adsense-code">AdSense Publisher ID</label>
+                            <input type="text" id="adsense-code" class="form-control" placeholder="Enter your AdSense Publisher ID (e.g., pub-1234567890123456)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="auto-ads">Auto Ads</label>
+                            <div class="form-check">
+                                <input type="checkbox" id="auto-ads"> 
+                                Enable Google AdSense Auto Ads across the site
+                            </div>
+                            <p style="font-size: 12px; color: #777; margin-top: 5px;">Auto ads automatically place ads in optimal locations on your pages for better performance.</p>
+                        </div>
+                        
+                        <h4 style="margin-top: 30px;">Ad Positions</h4>
+                        <p style="font-size: 14px; margin-bottom: 20px;">Configure specific ad placements on your website.</p>
+                        
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Position</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Ad Code/ID</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Header Banner</td>
+                                        <td>Horizontal (970x150)</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>ad-unit-1234567890</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Disable</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sidebar Top</td>
+                                        <td>Square (300x250)</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>ad-unit-2345678901</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Disable</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Content Middle</td>
+                                        <td>In-article (728x90)</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>ad-unit-3456789012</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Disable</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Footer Banner</td>
+                                        <td>Horizontal (970x150)</td>
+                                        <td><span class="status-badge status-draft">Inactive</span></td>
+                                        <td>ad-unit-4567890123</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-success">Enable</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <button class="btn btn-outline" style="margin-top: 20px;">Add New Ad Position</button>
+                        
+                        <h4 style="margin-top: 30px;">Analytics Integration</h4>
+                        <div class="form-group">
+                            <label for="ga-code">Google Analytics Tracking ID</label>
+                            <input type="text" id="ga-code" class="form-control" placeholder="Enter your Google Analytics Tracking ID (e.g., G-XXXXXXXXXX)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Analytics Dashboard</label>
+                            <div class="chart-container">
+                                Google Analytics Chart Preview Placeholder
+                            </div>
+                            <div class="analytics-period">
+                                <button class="period-button active">Last 7 days</button>
+                                <button class="period-button">Last 30 days</button>
+                                <button class="period-button">Last 90 days</button>
+                                <button class="period-button">Custom Range</button>
+                            </div>
+                            <p><a href="#" style="color: var(--color-primary);">Open full Google Analytics dashboard</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- User Management Tab -->
+                <div class="tab-content" id="users-content">
+                    <div class="section-header">
+                        <h3 class="section-title">Registered Users</h3>
+                        <button class="btn">Add New User</button>
+                    </div>
+                    
+                    <div class="section-content">
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Registration Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sarah Johnson</td>
+                                        <td>sarah.johnson@example.com</td>
+                                        <td>Member</td>
+                                        <td>January 15, 2025</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Suspend</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>James Thompson</td>
+                                        <td>james.thompson@example.com</td>
+                                        <td>Member</td>
+                                        <td>February 8, 2025</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Suspend</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Laura Rodriguez</td>
+                                        <td>laura.rodriguez@example.com</td>
+                                        <td>Contributor</td>
+                                        <td>December 10, 2024</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Suspend</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Emily Davis</td>
+                                        <td>emily.davis@example.com</td>
+                                        <td>Member</td>
+                                        <td>March 22, 2025</td>
+                                        <td><span class="status-badge status-draft">Inactive</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-success">Activate</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dr. Elena Sanchez</td>
+                                        <td>elena.sanchez@example.com</td>
+                                        <td>Author</td>
+                                        <td>November 5, 2024</td>
+                                        <td><span class="status-badge status-published">Active</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-outline">Edit</button>
+                                                <button class="btn btn-sm btn-warning">Suspend</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="pagination">
+                            <a href="#" class="pagination-item active">1</a>
+                            <a href="#" class="pagination-item">2</a>
+                            <a href="#" class="pagination-item">3</a>
+                            <span class="pagination-item">...</span>
+                            <a href="#" class="pagination-item">10</a>
+                        </div>
+                    </div>
+                    
+                    <!-- User Form Modal -->
+                    <div class="modal-overlay" id="user-modal">
+                        <div class="modal">
+                            <div class="modal-header">
+                                <h3 class="modal-title">Add New User</h3>
+                                <button class="modal-close">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="user-firstname">First Name</label>
+                                        <input type="text" id="user-firstname" class="form-control" placeholder="Enter first name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="user-lastname">Last Name</label>
+                                        <input type="text" id="user-lastname" class="form-control" placeholder="Enter last name">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="

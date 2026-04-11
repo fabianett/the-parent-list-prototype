@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Blog</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Blog Header */
+        .blog-header {
+            background-color: var(--color-secondary);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        /* Blog Layout */
+        .blog-layout {
+            display: flex;
+            gap: 30px;
+            padding: 0 0 50px;
+        }
+        
+        .blog-main {
+            flex: 2;
+        }
+        
+        .blog-sidebar {
+            flex: 1;
+        }
+        
+        /* Blog Categories */
+        .blog-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .category-tag {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .category-tag:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .category-tag.active {
+            background-color: var(--color-secondary);
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .featured-post:hover {
+            transform: translateY(-5px);
+        }
+        
+        .featured-post-img {
+            height: 400px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .featured-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .featured-post-content {
+            padding: 30px;
+        }
+        
+        .featured-post-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        /* Blog Cards */
+        .blog-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-card-img {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .blog-card-content {
+            padding: 20px;
+        }
+        
+        .blog-card-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        
+        .blog-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-widget h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .popular-posts-list {
+            list-style: none;
+        }
+        
+        .popular-posts-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .popular-posts-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag-cloud a {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            text-decoration: none;
+            color: var(--color-dark);
+            transition: background-color 0.3s;
+        }
+        
+        .tag-cloud a:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            text-decoration: none;
+            color: var(--color-dark);
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .pagination-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .pagination-item.active {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        /* Ad Spaces */
+        .ad-banner {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px dashed #ccc;
+            color: #777;
+            margin: 30px 0;
+            width: 100%;
+        }
+        
+        .ad-horizontal {
+            height: 150px;
+        }
+        
+        .ad-sidebar {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .ad-text {
+            font-size: 16px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--color-primary);
+            padding: 60px 0;
+            text-align: center;
+            margin: 50px 0;
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Section title */
+        .section-title h1 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        
+        .white-text {
+            font-size: 1.25rem;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: transparent;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 14px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-light-secondary); 
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+
+        .footer-disclaimer {
+          font-size: 12px;
+          font-style: italic;
+          color: white;
+          margin-top: 10px;
+          text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .blog-layout {
+                flex-direction: column;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html" style="color: var(--color-primary);">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Blog Header -->
+    <section class="blog-header">
+        <div class="container">
+            <h1>Parenting and Family Blog</h1>
+            <p style="font-size: 18px; max-width: 800px; margin: 15px auto 0;">Evidence-based information to support your journey as a parent</p>
+        </div>
+    </section>
+    
+    <!-- Blog Content -->
+    <div class="container">
+        <div class="blog-categories">
+            <div class="category-tag active">All</div>
+            <div class="category-tag">Babies</div>
+            <div class="category-tag">Preschoolers</div>
+            <div class="category-tag">Children</div>
+            <div class="category-tag">Teenagers</div>
+            <div class="category-tag">Special Needs</div>
+            <div class="category-tag">Mental Health</div>
+            <div class="category-tag">Education</div>
+        </div>
+        
+        <div class="blog-layout">
+            <div class="blog-main">
+                <!-- Featured Post -->
+                <div class="featured-post">
+                    <div class="featured-post-img">
+                        <div class="featured-tag">FEATURED</div>
+                        <div>Featured Article Image</div>
+                    </div>
+                    <div class="featured-post-content">
+                        <div class="featured-post-meta">
+                            <span>April 5, 2025</span>
+                            <span>by Dr. Elena Sanchez</span>
+                            <span>Category: Mental Health</span>
+                        </div>
+                        <h2>The Impact of Quality Time on Children's Emotional Development</h2>
+                        <p style="margin-bottom: 20px;">A recent study reveals how moments of meaningful connection between parents and children influence the development of emotional intelligence and resilience. Discover practical strategies to incorporate these moments into your daily routine, even amid busy schedules.</p>
+                        <a href="#" class="btn">Read full article</a>
+                    </div>
+                </div>
+                
+                <!-- Horizontal Ad Space -->
+                <div class="ad-banner ad-horizontal">
+                    <div>
+                        <div class="ad-text">ADVERTISING SPACE</div>
+                        <p>Horizontal Banner (728x90)</p>
+                    </div>
+                </div>
+                
+                <!-- Blog Cards -->
+                <div class="section-title">
+                    <h2 style="margin: 30px 0 20px;">Recent Articles</h2>
+                </div>
+                
+                <!-- Blog Card 1 -->
+                <div class="blog-card">
+                    <div class="blog-card-img">Article Image</div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span>April 3, 2025</span>
+                            <span>by Maria Gonzalez</span>
+                            <span>Category: Babies</span>
+                        </div>
+                        <h3>10 Strategies to Soothe a Baby with Colic That Actually Work</h3>
+                        <p>Colic can be a challenge for both the baby and parents. Discover pediatrician-backed strategies that really help alleviate this common problem.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read more</a>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 2 -->
+                <div class="blog-card">
+                    <div class="blog-card-img">Article Image</div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span>April 1, 2025</span>
+                            <span>by Dr. Carlos Ramirez</span>
+                            <span>Category: Mental Health</span>
+                        </div>
+                        <h3>How to Talk to Your Children About Difficult Emotions: A Parent's Guide</h3>
+                        <p>Helping children understand and manage their emotions is crucial for their development. Learn effective techniques for addressing emotionally complex conversations.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read more</a>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 3 -->
+                <div class="blog-card">
+                    <div class="blog-card-img">Article Image</div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span>March 28, 2025</span>
+                            <span>by Ana Martinez</span>
+                            <span>Category: Special Needs</span>
+                        </div>
+                        <h3>Local Resources for Families with Children on the Autism Spectrum</h3>
+                        <p>Navigating available services can be overwhelming. This guide compiles the best resources, therapies, and support groups in your community.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read more</a>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 4 -->
+                <div class="blog-card">
+                    <div class="blog-card-img">Article Image</div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span>March 25, 2025</span>
+                            <span>by Javier Torres</span>
+                            <span>Category: Education</span>
+                        </div>
+                        <h3>Game-Based Learning: The New Educational Trend</h3>
+                        <p>Play is much more than just fun for children. Discover how game-based learning is transforming education and how you can implement it at home.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read more</a>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 5 -->
+                <div class="blog-card">
+                    <div class="blog-card-img">Article Image</div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span>March 20, 2025</span>
+                            <span>by Laura Nunez</span>
+                            <span>Category: Teenagers</span>
+                        </div>
+                        <h3>Navigating Social Media with Teenagers: A Parent's Guide</h3>
+                        <p>Social media is an integral part of teenagers' lives today. Learn how to establish healthy boundaries without creating conflicts and promote responsible use.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read more</a>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="pagination-item active">1</a>
+                    <a href="#" class="pagination-item">2</a>
+                    <a href="#" class="pagination-item">3</a>
+                    <span class="pagination-item">...</span>
+                    <a href="#" class="pagination-item">10</a>
+                </div>
+            </div>
+            
+            <div class="blog-sidebar">
+                <!-- Search Widget -->
+                <div class="sidebar-widget">
+                    <h3>Search</h3>
+                    <div style="display: flex;">
+                        <input type="text" placeholder="Search articles..." style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px;">
+                        <button style="background-color: var(--color-primary); color: white; border: none; padding: 10px 15px; border-radius: 0 4px 4px 0; cursor: pointer;">Search</button>
+                    </div>
+                </div>
+                
+                <!-- Ad Space Sidebar -->
+                <div class="ad-banner ad-sidebar">
+                    <div>
+                        <div class="ad-text">ADVERTISING SPACE</div>
+                        <p>Vertical Banner (300x250)</p>
+                    </div>
+                </div>
+                
+                <!-- Popular Posts Widget -->
+                <div class="sidebar-widget">
+                    <h3>Popular Articles</h3>
+                    <ul class="popular-posts-list">
+                        <li>
+                            <a href="#">Guide to Choosing the Ideal Daycare for Your Child</a>
+                            <div style="font-size: 12px; color: #777;">March 15, 2025</div>
+                        </li>
+                        <li>
+                            <a href="#">5 Activities to Stimulate Brain Development in Babies</a>
+                            <div style="font-size: 12px; color: #777;">March 10, 2025</div>
+                        </li>
+                        <li>
+                            <a href="#">How to Handle Tantrums Effectively and Compassionately</a>
+                            <div style="font-size: 12px; color: #777;">March 5, 2025</div>
+                        </li>
+                        <li>
+                            <a href="#">Difficult Conversations: Talking About Death with Children</a>
+                            <div style="font-size: 12px; color: #777;">February 28, 2025</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Categories Widget -->
+                <div class="sidebar-widget">
+                    <h3>Categories</h3>
+                    <ul class="popular-posts-list">
+                        <li>
+                            <a href="#">Babies (24)</a>
+                        </li>
+                        <li>
+                            <a href="#">Preschoolers (18)</a>
+                        </li>
+                        <li>
+                            <a href="#">Children (32)</a>
+                        </li>
+                        <li>
+                            <a href="#">Teenagers (15)</a>
+                        </li>
+                        <li>
+                            <a href="#">Special Needs (20)</a>
+                        </li>
+                        <li>
+                            <a href="#">Mental Health (28)</a>
+                        </li>
+                        <li>
+                            <a href="#">Education (22)</a>
+                        </li>
+                    </ul>
+                </div>
+              
+                <!-- Ad Space Sidebar 2 -->
+                <div class="ad-banner ad-sidebar">
+                    <div>
+                        <div class="ad-text">ADVERTISING SPACE</div>
+                        <p>Vertical Banner (300x250)</p>
+                    </div>
+                </div>
+     
+                <!-- Tags Widget -->
+                <div class="sidebar-widget">
+                    <h3>Tags</h3>
+                    <div class="tag-cloud">
+                        <a href="#">parenting</a>
+                        <a href="#">health</a>
+                        <a href="#">development</a>
+                        <a href="#">nutrition</a>
+                        <a href="#">sleep</a>
+                        <a href="#">games</a>
+                        <a href="#">discipline</a>
+                        <a href="#">school</a>
+                        <a href="#">technology</a>
+                        <a href="#">inclusion</a>
+                        <a href="#">family</a>
+                        <a href="#">autism</a>
+                        <a href="#">breastfeeding</a>
+                        <a href="#">emotions</a>
+                        <a href="#">mindfulness</a>
+                    </div>
+                </div>
+                
+                <!-- Ad Space Sidebar 3 -->
+                <div class="ad-banner ad-sidebar">
+                    <div>
+                        <div class="ad-text">ADVERTISING SPACE</div>
+                        <p>Vertical Banner (300x250)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Newsletter -->
+    <section class="container">
+        <div class="newsletter">
+            <div class="newsletter-container">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Receive the latest articles, parenting tips, and exclusive resources in your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                    </div>
+                    <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                        </a>
+                        <a href="#" class="social-icon" title="Pinterest">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Main Links Column -->
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Advertise with us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources Column -->
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">DMCA Copyright Policy</a></li>
+                        <li><a href="#">Accessibility Statement</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Column -->
+                <div class="footer-subscribe">
+                    <h3>Join Our Community</h3>
+                    <p>Sign up for our newsletter to receive weekly parenting tips, local events, and exclusive resources.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </form>
+                    <p style="margin-top: 15px; font-size: 12px;">By subscribing, you agree to our Privacy Policy and consent to receive updates from The Parent List.</p>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.</p>
+                <p class="footer-disclaimer">
+                    The content provided by The Parent List is for informational purposes only and is not a substitute for professional advice, diagnosis, or treatment.
+                </p>
+            </div>
+         </div>
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Contact Us</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Contact Header */
+        .contact-header {
+            background-color: var(--color-secondary);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .contact-header-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .contact-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Contact Content */
+        .contact-content {
+            margin-bottom: 50px;
+        }
+        
+        .contact-layout {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-form-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--color-primary);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-secondary);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(78, 198, 194, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Contact Cards */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background-color: var(--color-cream);
+            padding: 25px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        
+        .contact-card-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card a {
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-word;
+        }
+        
+        .contact-card a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin: 50px 0;
+        }
+        
+        .faq-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--color-primary);
+        }
+        
+        .faq-question:after {
+            content: '+';
+            font-size: 20px;
+        }
+        
+        .faq-answer {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .faq-item.active .faq-question:after {
+            content: '-';
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: transparent;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 14px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+        
+        .footer-disclaimer {
+          font-size: 12px;
+          font-style: italic;
+          color: white;
+          margin-top: 10px;
+          text-align: center;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+            
+            .contact-layout {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+            
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html" style="color: var(--color-primary);">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Contact Header -->
+    <section class="contact-header">
+        <div class="contact-header-content">
+            <h1>Contact Us</h1>
+            <p>We're here to help with any questions about The Parent List and our resources</p>
+        </div>
+    </section>
+    
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-layout">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p>Have a question, suggestion, or need assistance? Fill out the form below and we'll get back to you as soon as possible.</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">First Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="contact-info-container">
+                    <h2 class="section-title">Contact Information</h2>
+                    <p>We're dedicated to supporting parents in the Tampa Bay area. Choose the most appropriate email for your inquiry:</p>
+                    
+                    <div class="contact-cards">
+                        <!-- General Inquiries -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">✉️</div>
+                            <h3>General Inquiries</h3>
+                            <p>For general questions, feedback, or assistance with using the site.</p>
+                            <a href="mailto:hello@theparentlist.com">hello@theparentlist.com</a>
+                        </div>
+                        
+                        <!-- Directory Listings -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">📋</div>
+                            <h3>Directory Listings</h3>
+                            <p>For businesses and services interested in being featured in our directory.</p>
+                            <a href="mailto:directory@theparentlist.com">directory@theparentlist.com</a>
+                        </div>
+                        
+                        <!-- Content & Collaborations -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">📝</div>
+                            <h3>Content & Collaborations</h3>
+                            <p>For contributors, experts, and those interested in creating content for our blog.</p>
+                            <a href="mailto:content@theparentlist.com">content@theparentlist.com</a>
+                        </div>
+                        
+                        <!-- Advertising -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">📢</div>
+                            <h3>Advertising</h3>
+                            <p>For information about advertising opportunities on our platform.</p>
+                            <a href="mailto:advertising@theparentlist.com">advertising@theparentlist.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Frequently Asked Questions</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item active">
+                    <div class="faq-question">How can I suggest a resource for your directory?</div>
+                    <div class="faq-answer">
+                        <p>We welcome suggestions for our directory! Simply email us at directory@theparentlist.com with details about the resource you'd like to suggest. Please include the name, website (if available), contact information, and a brief description of why you think this resource would be valuable for our community.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How can I contribute to your blog?</div>
+                    <div class="faq-answer">
+                        <p>We're always looking for passionate contributors who can offer valuable insights for parents. If you're interested in writing for us, please email content@theparentlist.com with your area of expertise, writing samples, and ideas for potential topics. Our editorial team will review your submission and get back to you.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What areas does The Parent List cover?</div>
+                    <div class="faq-answer">
+                        <p>The Parent List currently focuses on resources, services, and community in the Tampa Bay area, including Hillsborough, Pinellas, and Pasco counties. We provide information relevant to families in these areas, though many of our articles and resources may be helpful for parents everywhere.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How can I advertise on The Parent List?</div>
+                    <div class="faq-answer">
+                        <p>We offer various advertising options for businesses looking to reach parents in the Tampa Bay area. For information about our advertising packages, including banner ads, sponsored content, and newsletter features, please contact our advertising team at advertising@theparentlist.com.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How often is the directory updated?</div>
+                    <div class="faq-answer">
+                        <p>We continuously update our directory to ensure that all information is current and accurate. Our team verifies listings regularly, but we also rely on community feedback. If you notice any outdated or incorrect information, please let us know at directory@theparentlist.com.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+        <!-- Footer -->
+        <footer class="footer">
+           <div class="footer-container">
+               <div class="footer-grid">
+                   <!-- About Column -->
+                   <div class="footer-about">
+                       <div class="footer-logo">
+                           <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                       </div>
+                       <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                       <div class="footer-social">
+                           <a href="#" class="social-icon" title="Facebook">
+                               <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                           </a>
+                           <a href="#" class="social-icon" title="Instagram">
+                               <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                           </a>
+                           <a href="#" class="social-icon" title="Pinterest">
+                               <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                           </a>
+                       </div>
+                   </div>
+                   
+                   <!-- Main Links Column -->
+                   <div class="footer-links">
+                       <h3>Quick Links</h3>
+                       <ul>
+                           <li><a href="index.html">Home</a></li>
+                           <li><a href="blog.html">Blog</a></li>
+                           <li><a href="directory.html">Directory</a></li>
+                           <li><a href="community.html">Community</a></li>
+                           <li><a href="about.html">About Us</a></li>
+                           <li><a href="contact.html">Contact Us</a></li>
+                           <li><a href="contact.html">Advertise with us</a></li>
+                       </ul>
+                   </div>
+                   
+                   <!-- Resources Column -->
+                   <div class="footer-links">
+                       <h3>Resources</h3>
+                       <ul>
+                           <li><a href="#">Privacy Policy</a></li>
+                           <li><a href="#">Terms of Use</a></li>
+                           <li><a href="#">Community Guidelines</a></li>
+                           <li><a href="#">DMCA Copyright Policy</a></li>
+                           <li><a href="#">Accessibility Statement</a></li>
+                           <li><a href="#">Cookie Policy</a></li>
+                       </ul>
+                   </div>
+                   
+                   <!-- Newsletter Column -->
+                   <div class="footer-subscribe">
+                       <h3>Join Our Community</h3>
+                       <p>Sign up for our newsletter to receive weekly parenting tips, local events, and exclusive resources.</p>
+                       <form class="newsletter-form">
+                           <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                           <button type="submit" class="newsletter-button">Subscribe</button>
+                       </form>
+                       <p style="margin-top: 15px; font-size: 12px;">By subscribing, you agree to our Privacy Policy and consent to receive updates from The Parent List.</p>
+                   </div>
+               </div>
+               
+               <!-- Footer Bottom -->
+               <div class="footer-bottom">
+                   <p>&copy; 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.</p>
+                   <p class="footer-disclaimer">
+                       The content provided by The Parent List is for informational purposes only and is not a substitute for professional advice, diagnosis, or treatment.
+                   </p>
+               </div>
+            </div>
+        </footer>
+       
+    
+    <script>
+        // FAQ Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Toggle active class on clicked item
+                    item.classList.toggle('active');
+                    
+                    // Optional: Close other items when one is opened
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // Form submission handler
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                // Here you would typically send the form data to a server
+                // For now, we'll just show an alert
+                alert(`Thank you ${name} ${lastName}! Your message has been sent. We'll respond to ${email} as soon as possible.`);
+                
+                // Reset the form
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>

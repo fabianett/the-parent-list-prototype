@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Immigrant Parents Group</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .btn-outline {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid var(--color-primary);
+            background-color: transparent;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        .user-nav {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark);
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--color-primary);
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 1000;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .user-nav:hover .user-dropdown {
+            display: block;
+        }
+        
+        .user-dropdown-item {
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            color: var(--color-dark);
+            transition: background-color 0.3s;
+        }
+        
+        .user-dropdown-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .user-dropdown-item.logout {
+            border-top: 1px solid #eee;
+            color: #f44336;
+        }
+        
+        /* Group Header */
+        .group-header {
+            background-color: var(--color-secondary);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .group-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .group-info {
+            margin: 0 auto;
+            max-width: 800px;
+        }
+        
+        /* Group Navigation */
+        .group-nav {
+            background-color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .group-nav-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 10px;
+        }
+        
+        .group-nav-link {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .group-nav-link.active {
+            color: var(--color-primary);
+        }
+        
+        .group-nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-primary);
+        }
+        
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            gap: 30px;
+            padding: 0 0 50px;
+        }
+        
+        .main-content {
+            flex: 2;
+        }
+        
+        .sidebar {
+            flex: 1;
+        }
+        
+        /* Group About */
+        .group-about {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .about-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .group-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+        
+        .group-meta h3 {
+            margin-bottom: 5px;
+        }
+        
+        .group-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background-color: var(--color-cream);
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--color-primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        /* New Post Form */
+        .new-post {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .post-textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        .post-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .post-attachments {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .attachment-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            color: #777;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .attachment-btn:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Post Items */
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .post-item {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .post-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-dark);
+            border: 1px solid #ddd;
+        }
+        
+        .post-user {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .post-time {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .post-body {
+            padding: 20px;
+        }
+        
+        .post-content {
+            margin-bottom: 20px;
+        }
+        
+        .post-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .reaction-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .reaction-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #f0f0f0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+        }
+        
+        .reaction-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .reaction-btn.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        /* Comments Section */
+        .comments-section {
+            padding: 0 20px 20px;
+        }
+        
+        .comments-toggle {
+            color: var(--color-primary);
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .comment-item {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-dark);
+            border: 1px solid #ddd;
+        }
+        
+        .comment-content {
+            flex-grow: 1;
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .comment-content::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 15px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #f5f5f5;
+        }
+        
+        .comment-user {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .comment-text {
+            margin-bottom: 10px;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .comment-action {
+            font-size: 12px;
+            color: #777;
+            cursor: pointer;
+        }
+        
+        .comment-action:hover {
+            color: var(--color-primary);
+        }
+        
+        .comment-form {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .comment-input {
+            flex-grow: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 10px 15px;
+            transition: border-color 0.3s;
+        }
+        
+        .comment-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* Conversation Starters */
+        .conversation-starters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .starters-title {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--color-primary);
+        }
+        
+        .starter-list {
+            list-style-position: inside;
+        }
+        
+        .starter-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .starter-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .start-discussion {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 14px;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+        
+        .start-discussion:hover {
+            text-decoration: underline;
+        }
+        
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .widget-title {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--color-primary);
+        }
+        
+        .members-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .member-item {
+            display: flex;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .member-item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .member-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-dark);
+            border: 1px solid #ddd;
+        }
+        
+        .member-info {
+            flex-grow: 1;
+        }
+        
+        .member-name {
+            font-weight: bold;
+        }
+        
+        .member-role {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .all-members-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 8px 0;
+            border-radius: 20px;
+            background-color: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .all-members-btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Event Widget */
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .event-item {
+            display: flex;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .event-item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .event-date {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .event-day {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .event-month {
+            font-size: 12px;
+        }
+        
+        .event-info {
+            flex-grow: 1;
+        }
+        
+        .event-title {
+            font-weight: bold;
+        }
+        
+        .event-details {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .event-rsvp {
+            display: block;
+            text-align: center;
+            margin-top: 5px;
+            padding: 3px 0;
+            border-radius: 15px;
+            background-color: #f0f0f0;
+            color: var(--color-dark);
+            text-decoration: none;
+            font-size: 12px;
+            transition: background-color 0.3s;
+        }
+        
+        .event-rsvp:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Ad Spaces */
+        .ad-banner {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px dashed #ccc;
+            color: #777;
+            margin: 30px 0;
+            width: 100%;
+        }
+        
+        .ad-sidebar {
+            height: 250px;
+        }
+        
+        .ad-text {
+            font-size: 16px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: transparent;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 14px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+
+        .footer-disclaimer {
+          font-size: 12px;
+          font-style: italic;
+          color: white;
+          margin-top: 10px;
+          text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .post-actions {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Directory</a></li>
+                        <li><a href="#" style="color: var(--color-primary);">Community</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- User Navigation -->
+                <div class="user-nav">
+                    <div class="user-avatar">MG</div>
+                    <div class="user-dropdown">
+                        <a href="#" class="user-dropdown-item">My Profile</a>
+                        <a href="#" class="user-dropdown-item">My Groups</a>
+                        <a href="#" class="user-dropdown-item">Notifications <span class="notification-badge">2</span></a>
+                        <a href="#" class="user-dropdown-item">Settings</a>
+                        <a href="#" class="user-dropdown-item logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Group Header -->
+    <section class="group-header">
+        <div class="container">
+            <h1 class="group-title">Immigrant Parents</h1>
+            <div class="group-info">
+                <p>Supporting parents raising children in a new country. Share experiences, resources, and celebrate cultural traditions together.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Group Navigation -->
+    <section class="group-nav">
+        <div class="container">
+            <div class="group-nav-container">
+                <a href="#" class="group-nav-link active">Discussions</a>
+                <a href="#" class="group-nav-link">Events</a>
+                <a href="#" class="group-nav-link">Resources</a>
+                <a href="#" class="group-nav-link">Members</a>
+                <a href="#" class="group-nav-link">Photos</a>
+                <a href="#" class="group-nav-link">About</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-layout">
+            <div class="main-content">
+                <!-- Group About -->
+                <div class="group-about">
+                    <div class="about-header">
+                        <div class="group-avatar">🌎</div>
+                        <div class="group-meta">
+                            <h3>Immigrant Parents</h3>
+                            <p>Created January 2025 • 632 members</p>
+                        </div>
+                    </div>
+                    
+                    <p>Welcome to our supportive community for immigrant parents! This is a space to connect with others who understand the unique challenges and joys of raising children in a new country. Share your experiences, ask questions, and celebrate your multicultural journey.</p>
+                    
+                    <div class="group-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">Daily</div>
+                            <div class="stat-label">Activity</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Post Form -->
+                <div class="new-post">
+                    <h3>Share with the group</h3>
+                    <textarea class="post-textarea" placeholder="What would you like to share?"></textarea>
+                    <div class="post-actions">
+                        <div class="post-attachments">
+                            <button class="attachment-btn">
+                                <span>📷</span>
+                                <span>Photo</span>
+                            </button>
+                            <button class="attachment-btn">
+                                <span>📎</span>
+                                <span>File</span>
+                            </button>
+                            <button class="attachment-btn">
+                                <span>📍</span>
+                                <span>Location</span>
+                            </button>
+                        </div>
+                        <button class="btn">Post</button>
+                    </div>
+                </div>
+                
+                <!-- Conversation Starters -->
+                <div class="conversation-starters">
+                    <h3 class="starters-title">Conversation Starters</h3>
+                    <ul class="starter-list">
+                        <li>
+                            <strong>What was the hardest adjustment for your family after moving?</strong>
+                            <p>Share your experience and tips for helping children adapt to a new country.</p>
+                            <span class="start-discussion">Start a discussion</span>
+                        </li>
+                        <li>
+                            <strong>What traditions from your home country are you keeping alive for your children?</strong>
+                            <p>How do you maintain cultural connections while embracing your new home?</p>
+                            <span class="start-discussion">Start a discussion</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Posts List -->
+                <div class="post-list">
+                    <!-- Post 1: Welcome Message -->
+                    <div class="post-item">
+                        <div class="post-header">
+                            <div class="post-avatar">FS</div>
+                            <div>
+                                <div class="post-user">Fabianett Salas</div>
+                                <div class="post-time">Admin • Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="post-content">
+                                <p>Welcome to the Immigrant Parents group! 🌍👨‍👩‍👧‍👦</p>
+                                <p>This is a safe space to share your experiences, support others, and celebrate your journey. As immigrants ourselves, we understand the unique challenges and joys of raising children between two cultures.</p>
+                                <p>Feel free to share resources, ask questions, and connect with other families. Remember to be respectful and supportive in all interactions.</p>
+                                <p>Let's build our parenting village together!</p>
+                            </div>
+                            <div class="reaction-buttons">
+                                <button class="reaction-btn">
+                                    <span>❤️</span>
+                                    <span>42</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>👏</span>
+                                    <span>28</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>🙏</span>
+                                    <span>15</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>➕</span>
+                                    <span>Add Reaction</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-toggle">
+                                <span>💬</span>
+                                <span>View all 12 comments</span>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">LR</div>
+                                    <div class="comment-content">
+                                        <div class="comment-user">Laura Rodriguez</div>
+                                        <div class="comment-text">
+                                            Thank you for creating this group! I moved from Colombia 5 years ago and it's been challenging raising my kids to embrace both cultures.
+                                        </div>
+                                        <div class="comment-actions">
+                                            <span class="comment-action">Like</span>
+                                            <span class="comment-action">Reply</span>
+                                            <span class="comment-action">23h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <div class="comment-avatar">AK</div>
+                                    <div class="comment-content">
+                                        <div class="comment-user">Amir Khan</div>
+                                        <div class="comment-text">
+                                            So happy to have found this community! Looking forward to sharing experiences and learning from all of you.
+                                        </div>
+                                        <div class="comment-actions">
+                                            <span class="comment-action">Like</span>
+                                            <span class="comment-action">Reply</span>
+                                            <span class="comment-action">19h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form">
+                                <div class="comment-avatar">MG</div>
+                                <input type="text" class="comment-input" placeholder="Write a comment...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 2: Discussion Thread -->
+                    <div class="post-item">
+                        <div class="post-header">
+                            <div class="post-avatar">MG</div>
+                            <div>
+                                <div class="post-user">Maria González</div>
+                                <div class="post-time">Member • 3 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="post-content">
+                                <p>Hello everyone! I wanted to share something my 7-year-old son said yesterday that made me both laugh and reflect. He told his teacher, "In my house, we speak Spanglish!" 😂</p>
+                                <p>It got me thinking about language. We moved from Mexico when he was 3, and while he's now fluent in English, I worry sometimes that he's losing his Spanish. We try to speak Spanish at home, but he often responds in English.</p>
+                                <p>Any other bilingual families here? How do you balance both languages? Any tips for keeping heritage language strong while kids are immersed in English at school?</p>
+                            </div>
+                            <div class="reaction-buttons">
+                                <button class="reaction-btn">
+                                    <span>❤️</span>
+                                    <span>18</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>😂</span>
+                                    <span>24</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>🙋</span>
+                                    <span>9</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>➕</span>
+                                    <span>Add Reaction</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-toggle">
+                                <span>💬</span>
+                                <span>8 Comments</span>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">JP</div>
+                                    <div class="comment-content">
+                                        <div class="comment-user">Julia Park</div>
+                                        <div class="comment-text">
+                                            We're in the same boat with Korean! What's worked for us is having a "Korean only" rule during dinner time. Also, finding Korean cartoons my kids actually enjoy watching has been helpful!
+                                        </div>
+                                        <div class="comment-actions">
+                                            <span class="comment-action">Like</span>
+                                            <span class="comment-action">Reply</span>
+                                            <span class="comment-action">2h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <div class="comment-avatar">AK</div>
+                                    <div class="comment-content">
+                                        <div class="comment-user">Amir Khan</div>
+                                        <div class="comment-text">
+                                            Spanglish is very common in our house too! We've found that regular video calls with grandparents who only speak Arabic helps motivate our kids to maintain their heritage language. They want to communicate with their grandparents!
+                                        </div>
+                                        <div class="comment-actions">
+                                            <span class="comment-action">Like</span>
+                                            <span class="comment-action">Reply</span>
+                                            <span class="comment-action">1h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form">
+                                <div class="comment-avatar">MG</div>
+                                <input type="text" class="comment-input" placeholder="Write a comment...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 3: Resource Sharing -->
+                    <div class="post-item">
+                        <div class="post-header">
+                            <div class="post-avatar">LR</div>
+                            <div>
+                                <div class="post-user">Laura Rodriguez</div>
+                                <div class="post-time">Member • Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="post-body">
+                            <div class="post-content">
+                                <p>I wanted to share this amazing free resource I found for multicultural families! The Tampa Public Library has a "Culture Pass" program where you can get free tickets to cultural events, museums, and heritage festivals around the city. 📚🎭</p>
+                                <p>We've used it to visit the Latin American Festival last month and the Museum of Science and Industry with a special exhibit on world cultures. It's a great way to expose kids to diverse perspectives without breaking the bank!</p>
+                                <p>Has anyone else used this program? Any other similar resources to share?</p>
+                                <img src="https://api.placeholder.com/400/320" alt="Library Culture Pass" class="post-image">
+                            </div>
+                            <div class="reaction-buttons">
+                                <button class="reaction-btn">
+                                    <span>❤️</span>
+                                    <span>31</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>👍</span>
+                                    <span>25</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>🙏</span>
+                                    <span>17</span>
+                                </button>
+                                <button class="reaction-btn">
+                                    <span>➕</span>
+                                    <span>Add Reaction</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="comments-section">
+                            <div class="comments-toggle">
+                                <span>💬</span>
+                                <span>View all 5 comments</span>
+                            </div>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-avatar">VS</div>
+                                    <div class="comment-content">
+                                        <div class="comment-user">Victor Santos</div>
+                                        <div class="comment-text">
+                                            Thank you for sharing this! I had no idea this existed. Just checked their website and requested passes for my family to the Cuban Heritage Festival next month.
+                                        </div>
+                                        <div class="comment-actions">
+                                            <span class="comment-action">Like</span>
+                                            <span class="comment-action">Reply</span>
+                                            <span class="comment-action">18h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comment-item">
+                                    <div class="comment-avatar">NN</div>
+                                    <div class="comment-content">
+                                        <div class="comment-user">Nina Nguyen</div>
+                                        <div class="comment-text">
+                                            The Hillsborough County Parks also have a free "Cultural Festivals" series throughout the year. We went to the Asian Festival in February and it was amazing! Here's the link: [www.hillsboroughcounty.org/culturalparks]
+                                        </div>
+                                        <div class="comment-actions">
+                                            <span class="comment-action">Like</span>
+                                            <span class="comment-action">Reply</span>
+                                            <span class="comment-action">12h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="comment-form">
+                                <div class="comment-avatar">MG</div>
+                                <input type="text" class="comment-input" placeholder="Write a comment...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <!-- Members Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Active Members</h3>
+                    <div class="members-list">
+                        <div class="member-item">
+                            <div class="member-avatar">FS</div>
+                            <div class="member-info">
+                                <div class="member-name">Fabianett Salas</div>
+                                <div class="member-role">Admin</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-avatar">LR</div>
+                            <div class="member-info">
+                                <div class="member-name">Laura Rodriguez</div>
+                                <div class="member-role">Moderator</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-avatar">AK</div>
+                            <div class="member-info">
+                                <div class="member-name">Amir Khan</div>
+                                <div class="member-role">Member</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-avatar">JP</div>
+                            <div class="member-info">
+                                <div class="member-name">Julia Park</div>
+                                <div class="member-role">Member</div>
+                            </div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-avatar">VS</div>
+                            <div class="member-info">
+                                <div class="member-name">Victor Santos</div>
+                                <div class="member-role">Member</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="all-members-btn">See All Members</a>
+                </div>
+                
+                <!-- Upcoming Events Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Upcoming Events</h3>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="event-day">12</div>
+                                <div class="event-month">MAY</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Multicultural Potluck Picnic</div>
+                                <div class="event-details">Sat, May 12 • 11:00 AM • Freedom Park</div>
+                                <a href="#" class="event-rsvp">RSVP (32 going)</a>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="event-day">18</div>
+                                <div class="event-month">MAY</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Virtual Panel: Navigating School Systems</div>
+                                <div class="event-details">Fri, May 18 • 7:00 PM • Online</div>
+                                <a href="#" class="event-rsvp">RSVP (15 going)</a>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="event-day">25</div>
+                                <div class="event-month">MAY</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Family Language Workshop</div>
+                                <div class="event-details">Sat, May 25 • 1:00 PM • Tampa Library</div>
+                                <a href="#" class="event-rsvp">RSVP (8 going)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad Space -->
+                <div class="ad-banner ad-sidebar">
+                    <div>
+                        <div class="ad-text">ADVERTISING SPACE</div>
+                        <p>300x250</p>
+                    </div>
+                </div>
+                
+                <!-- Resources Widget -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Helpful Resources</h3>
+                    <ul style="list-style-position: inside; padding-left: 5px;">
+                        <li><a href="#">Local Immigration Services</a></li>
+                        <li><a href="#">Multilingual Reading Materials</a></li>
+                        <li><a href="#">ESL Classes for Parents</a></li>
+                        <li><a href="#">Cultural Activities in Tampa</a></li>
+                        <li><a href="#">International Food Markets</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                    </div>
+                    <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                        </a>
+                        <a href="#" class="social-icon" title="Pinterest">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Main Links Column -->
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Advertise with us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources Column -->
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                        <li><a href="#">DMCA Copyright Policy</a></li>
+                        <li><a href="#">Accessibility Statement</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Column -->
+                <div class="footer-subscribe">
+                    <h3>Join Our Community</h3>
+                    <p>Sign up for our newsletter to receive weekly parenting tips, local events, and exclusive resources.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </form>
+                    <p style="margin-top: 15px; font-size: 12px;">By subscribing, you agree to our Privacy Policy and consent to receive updates from The Parent List.</p>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.</p>
+                <p class="footer-disclaimer">
+                    The content provided by The Parent List is for informational purposes only and is not a substitute for professional advice, diagnosis, or treatment.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle comments visibility
+            const commentsToggles = document.querySelectorAll('.comments-toggle');
+            
+            commentsToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const commentsSection = this.closest('.comments-section');
+                    const commentsList = commentsSection.querySelector('.comments-list');
+                    
+                    if (commentsList.style.display === 'none' || !commentsList.style.display) {
+                        commentsList.style.display = 'flex';
+                        this.querySelector('span:last-child').textContent = 'Hide comments';
+                    } else {
+                        commentsList.style.display = 'none';
+                        // Restore original text based on comment count
+                        const commentCount = this.querySelector('span:last-child').getAttribute('data-count') || 'View comments';
+                        this.querySelector('span:last-child').textContent = commentCount;
+                    }
+                });
+            });
+            
+            // Reaction buttons functionality
+            const reactionButtons = document.querySelectorAll('.reaction-btn');
+            
+            reactionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Skip the "Add Reaction" button
+                    if (this.querySelector('span:first-child').textContent === '➕') {
+                        return;
+                    }
+                    
+                    // Toggle active class
+                    this.classList.toggle('active');
+                    
+                    // Update count
+                    const countElement = this.querySelector('span:last-child');
+                    let count = parseInt(countElement.textContent);
+                    
+                    if (this.classList.contains('active')) {
+                        count += 1;
+                    } else {
+                        count -= 1;
+                    }
+                    
+                    countElement.textContent = count;
+                });
+            });
+            
+            // Start discussion functionality
+            const startDiscussionButtons = document.querySelectorAll('.start-discussion');
+            
+            startDiscussionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const topic = this.parentElement.querySelector('strong').textContent;
+                    const postTextarea = document.querySelector('.post-textarea');
+                    
+                    postTextarea.value = `I'd like to discuss: ${topic}\n\nMy thoughts are: `;
+                    postTextarea.focus();
+                    
+                    // Scroll to the post form
+                    window.scrollTo({
+                        top: postTextarea.getBoundingClientRect().top + window.pageYOffset - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Comment form functionality
+            const commentForms = document.querySelectorAll('.comment-form');
+            
+            commentForms.forEach(form => {
+                const input = form.querySelector('.comment-input');
+                
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && this.value.trim() !== '') {
+                        const commentsList = form.previousElementSibling;
+                        const newComment = document.createElement('div');
+                        newComment.className = 'comment-item';
+                        
+                        const currentTime = new Date();
+                        const timeString = 'Just now';
+                        
+                        newComment.innerHTML = `
+                            <div class="comment-avatar">MG</div>
+                            <div class="comment-content">
+                                <div class="comment-user">Maria González</div>
+                                <div class="comment-text">${input.value}</div>
+                                <div class="comment-actions">
+                                    <span class="comment-action">Like</span>
+                                    <span class="comment-action">Reply</span>
+                                    <span class="comment-action">${timeString}</span>
+                                </div>
+                            </div>
+                        `;
+                        
+                        commentsList.appendChild(newComment);
+                        this.value = '';
+                        
+                        // Update comment count
+                        const commentsToggle = form.previousElementSibling.previousElementSibling;
+                        const countSpan = commentsToggle.querySelector('span:last-child');
+                        const currentText = countSpan.textContent;
+                        const match = currentText.match(/(\d+)/);
+                        
+                        if (match) {
+                            const newCount = parseInt(match[1]) + 1;
+                            countSpan.textContent = currentText.replace(/(\d+)/, newCount);
+                            countSpan.setAttribute('data-count', countSpan.textContent);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+                            <div class="stat-value">632</div>
+                            <div class="stat-label">Members</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">147</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                        <div class="stat-item">

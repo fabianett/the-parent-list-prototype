@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - About Us</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* About Header */
+        .about-header {
+            background-color: var(--color-secondary);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .about-header-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .about-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* About Content */
+        .about-content {
+            background-color: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--color-primary);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-secondary);
+        }
+        
+        .founder-section {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .founder-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 350px;
+        }
+        
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .founder-content {
+            flex: 2;
+        }
+        
+        .timeline {
+            margin: 40px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-year {
+            min-width: 100px;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .value-card {
+            padding: 30px;
+            background-color: var(--color-cream);
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin: 0 auto 20px;
+        }
+        
+        .team-section {
+            margin: 40px 0;
+        }
+        
+        .editorial-info {
+            background-color: var(--color-cream);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            position: relative;
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 50px 0;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .quote {
+            font-style: italic;
+            padding: 20px;
+            border-left: 3px solid var(--color-light-primary);
+            margin: 30px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .footer p {
+            color: #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer ul li a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: transparent;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            object-fit: contain;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 14px;
+        }
+        
+        .newsletter-button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+
+        .footer-disclaimer {
+          font-size: 12px;
+          font-style: italic;
+          color: white;
+          margin-top: 10px;
+          text-align: center;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .founder-section {
+                flex-direction: column;
+            }
+            
+            .founder-image {
+                height: 250px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+            
+            .about-content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html" style="color: var(--color-primary);">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- About Header -->
+    <section class="about-header">
+        <div class="about-header-content">
+            <h1>Our Story</h1>
+            <p>Building a village for modern parents in a world where traditional support networks are often distant</p>
+        </div>
+    </section>
+    
+    <!-- About Content -->
+    <div class="container">
+        <div class="about-content">
+            <!-- Mission Section -->
+            <div class="section">
+                <h2 class="section-title">Our Mission</h2>
+                <p>At The Parent List, we believe in the African proverb "It takes a village to raise a child." Our mission is to create that virtual village for parents who may not have a physical community nearby—providing support, connection, and reliable resources for families at every stage of their parenting journey.</p>
+                
+                <p>We envision a world where no parent feels isolated, where reliable resources are accessible to all, and where community support empowers families to thrive. The Parent List isn't just a website—it's the beginning of a movement to restore the village that modern parents need.</p>
+                
+                <div class="quote">
+                    "Your parenting village in one place" isn't just our tagline—it's our promise to every family seeking community and support.
+                </div>
+            </div>
+            
+            <!-- Founder Section -->
+            <div class="section">
+                <h2 class="section-title">A Personal Journey</h2>
+                <div class="founder-section">
+                    <div class="founder-image">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745671482/2025-04-08_04_10_23.778-0400_nhqjff.jpg" alt="Founder Image">
+                    </div>
+                    <div class="founder-content">
+                        <h3>From Personal Need to Community Solution</h3>
+                        <p>The Parent List was born from my (Fabianett Salas) deeply personal journey. As a millennial immigrant mother, I found myself navigating parenthood without the traditional support networks that previous generations relied on. Finding resources, specialists, services for my children, and—perhaps most importantly—building meaningful friendships with other parents presented unexpected challenges.</p>
+                        
+                        <p>I dreamed of creating not just a business, but a genuine community where parents could find trusted resources, make connections, and support each other through the incredible journey of raising children. The Parent List emerged from this vision—a digital village that could eventually grow into real-world connections and support.</p>
+                        
+                        <p>Today, through Harmonic Media Group LLC, I'm building this dream one connection at a time, committed to transforming the often isolating experience of modern parenting into one filled with community, information, and mutual support.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Values Section -->
+            <div class="section">
+                <h2 class="section-title">Our Core Values</h2>
+                <p>These principles guide everything we do at The Parent List, from the content we create to the communities we foster:</p>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">👪</div>
+                        <h3>Community</h3>
+                        <p>Fostering genuine connections between parents through shared experiences and mutual support</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>Inclusivity</h3>
+                        <p>Welcoming families of all configurations, backgrounds, and circumstances with equal respect and care</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">✓</div>
+                        <h3>Reliability</h3>
+                        <p>Providing information and resources you can trust to help navigate the complexities of parenting</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon">♥</div>
+                        <h3>Empathy</h3>
+                        <p>Understanding the challenges of parenting at all stages and creating spaces free of judgment</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- What We Offer Section -->
+            <div class="section">
+                <h2 class="section-title">What We Offer</h2>
+                
+                <h3>The Directory</h3>
+                <p>Our comprehensive resource directory connects parents with local services ranging from healthcare providers to family activities, all organized to help you quickly find what you need when you need it.</p>
+                
+                <h3>The Blog</h3>
+                <p>Practical, supportive content that addresses real parenting questions and concerns, written by parents who understand the challenges you're facing.</p>
+                
+                <h3>The Community</h3>
+                <p>Forums, groups, and events designed to foster connections between parents with similar interests, challenges, or geographical locations.</p>
+            </div>
+            
+            <!-- Editorial Approach Section -->
+            <div class="section">
+                <h2 class="section-title">Our Editorial Approach</h2>
+                <p>At The Parent List, we believe in transparency above all else. Our content is created by real parents who understand the daily challenges and joys of raising children. While we're building toward a future that includes expert advisors and medical reviewers, we want to be clear about where we are today:</p>
+                
+                <div class="editorial-info">
+                    <h3>Our Commitment to You</h3>
+                    <p>We currently create content based on well-researched information from trusted sources and our own experiences as parents. While our articles are not yet medically reviewed by healthcare professionals, we are committed to providing accurate, thoughtful content that serves our community.</p>
+                    
+                    <p>We are actively working toward establishing an advisory network of parenting experts, healthcare providers, and specialists who can provide professional guidance as we grow. Until then, we encourage readers to consult with healthcare professionals for medical advice and to view our content as supplementary rather than prescriptive.</p>
+                </div>
+                
+                <p>Our goal is to create a space where parents can find practical information, heartfelt support, and a sense of belonging—even when our approaches to parenting may differ. We respect each family's right to make their own informed decisions.</p>
+            </div>
+            
+            <!-- Looking Ahead Section -->
+            <div class="section">
+                <h2 class="section-title">Looking Ahead</h2>
+                <p>The Parent List is just beginning its journey. As we grow, we have exciting plans to expand our offerings:</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">Phase 1</div>
+                        <div class="timeline-content">
+                            <h3>Building the Foundation</h3>
+                            <p>Comprehensive directory of trusted local resources, engaging blog content, and beginning community forums to connect parents</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">Phase 2</div>
+                        <div class="timeline-content">
+                            <h3>Expanding the Village</h3>
+                            <p>In-person events, expert webinars, and facilitated community groups focused on specific parenting challenges or interests</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">Phase 3</div>
+                        <div class="timeline-content">
+                            <h3>Creating Real Change</h3>
+                            <p>Advocacy initiatives, collaborative community projects, and expanded support services to help families navigate challenges</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p>Through each stage, our commitment remains the same: to support parents in creating healthy, happy families by connecting them with the resources, information, and community they need.</p>
+            </div>
+            
+            <!-- Join Us Section -->
+            <div class="cta-section">
+                <h2>Join Our Parenting Village</h2>
+                <p>We're building this community together, one connection at a time.</p>
+                <a href="#" class="btn" style="margin-top: 20px; background-color: white; color: var(--color-primary);">Join Our Community</a>
+            </div>
+        </div>
+    </div>
+    
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- About Column -->
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                    </a>
+                    <a href="#" class="social-icon" title="Pinterest">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Main Links Column -->
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Advertise with us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Resources Column -->
+            <div class="footer-links">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Community Guidelines</a></li>
+                    <li><a href="#">DMCA Copyright Policy</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+            
+            <!-- Newsletter Column -->
+            <div class="footer-subscribe">
+                <h3>Join Our Community</h3>
+                <p>Sign up for our newsletter to receive weekly parenting tips, local events, and exclusive resources.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 12px;">By subscribing, you agree to our Privacy Policy and consent to receive updates from The Parent List.</p>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.</p>
+            <p class="footer-disclaimer">
+                The content provided by The Parent List is for informational purposes only and is not a substitute for professional advice, diagnosis, or treatment.
+            </p>
+        </div>
+     </div>
+ </footer>
+
+</body>
+</html>

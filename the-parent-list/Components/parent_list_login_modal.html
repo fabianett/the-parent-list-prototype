@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Community Groups</title>
+    <style>
+        /* Color palette */
+        :root {
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+        }
+        
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        body {
+            color: var(--color-dark);
+            line-height: 1.6;
+            background-color: #F4F3F1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-secondary);
+            color: var(--color-secondary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-secondary);
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Community Header */
+        .community-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-light-primary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .community-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        /* Groups Grid */
+        .groups-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2em;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.1em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .group-card {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+        
+        .group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .group-card-header {
+            height: 120px;
+            background: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .group-icon {
+            font-size: 3em;
+            color: var(--color-dark);
+            opacity: 0.8;
+        }
+        
+        .group-card-content {
+            padding: 25px;
+        }
+        
+        .group-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .group-status {
+            background-color: var(--color-success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .group-card h3 {
+            font-size: 1.3em;
+            color: var(--color-dark);
+            margin-bottom: 12px;
+        }
+        
+        .group-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+            z-index: 1001;
+        }
+        
+        .modal-close:hover {
+            color: var(--color-dark);
+        }
+        
+        .modal-content {
+            padding: 40px 30px 30px;
+            text-align: center;
+        }
+        
+        .modal-title {
+            font-size: 1.8em;
+            color: var(--color-primary);
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .modal-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            box-shadow: 0 8px 20px rgba(249, 140, 156, 0.3);
+        }
+        
+        .modal-icon svg {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 2px 4px rgba(255,255,255,0.3));
+        }
+        
+        .modal-message {
+            font-size: 1.1em;
+            color: var(--color-dark);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .modal-actions {
+            padding: 0 30px 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-actions .btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #ddd;
+            color: var(--color-dark);
+        }
+        
+        .btn-outline:hover {
+            background-color: #f5f5f5;
+            border-color: #ccc;
+            color: var(--color-dark);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-about {
+            grid-column: span 5;
+        }
+        
+        .footer-logo img {
+            height: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-about p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--color-secondary);
+        }
+        
+        .social-icon img {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .footer-links {
+            grid-column: span 3;
+        }
+        
+        .footer-links h3 {
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--color-primary);
+        }
+        
+        .footer-subscribe {
+            grid-column: span 4;
+        }
+        
+        .footer-subscribe h3 {
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+        
+        .footer-subscribe p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #ccc;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--color-secondary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #ccc;
+            font-size: 0.9em;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .groups-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 6;
+            }
+            
+            .footer-links {
+                grid-column: span 3;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 6;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .groups-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .community-header h1 {
+                font-size: 2em;
+            }
+            
+            .modal {
+                max-width: 380px;
+                margin: 20px;
+            }
+            
+            .modal-content {
+                padding: 30px 25px 25px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+                padding: 0 25px 25px;
+            }
+            
+            .modal-actions .btn {
+                flex: none;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-about {
+                grid-column: span 4;
+            }
+            
+            .footer-links {
+                grid-column: span 2;
+                margin-top: 20px;
+            }
+            
+            .footer-subscribe {
+                grid-column: span 4;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-about, 
+            .footer-links,
+            .footer-subscribe {
+                grid-column: span 1;
+                margin-top: 20px;
+            }
+            
+            .footer-links:first-of-type {
+                margin-top: 20px;
+            }
+            
+            .footer-about {
+                margin-top: 0;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html" style="color: var(--color-primary);">Community</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Community Header -->
+    <section class="community-header">
+        <div class="container">
+            <h1>Community Groups</h1>
+            <p style="font-size: 18px; max-width: 800px; margin: 15px auto 0;">Connect with other parents, share experiences, and find support through specialized groups for your parenting journey</p>
+        </div>
+    </section>
+    
+    <!-- Groups Section -->
+    <section class="groups-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Join a Community Group</h2>
+                <p>Find your tribe! Connect with parents who understand your unique challenges and celebrate your victories together.</p>
+            </div>
+            
+            <div class="groups-grid">
+                <!-- Couples Parenting Together -->
+                <div class="group-card">
+                    <div class="group-card-header" style="background: var(--color-primary);">
+                        <div class="group-icon">👫</div>
+                    </div>
+                    <div class="group-card-content">
+                        <div class="group-meta">
+                            <span>0 members</span>
+                            <span class="group-status">Active</span>
+                        </div>
+                        <h3>Couples Parenting Together</h3>
+                        <p>For couples navigating parenthood as a team. Share strategies for maintaining your relationship while raising children, dividing responsibilities, and creating a united parenting approach.</p>
+                        <button class="btn" style="width: 100%;" onclick="showLoginModal()">Join Group</button>
+                    </div>
+                </div>
+                
+                <!-- Single Parents Support -->
+                <div class="group-card">
+                    <div class="group-card-header" style="background: var(--color-secondary);">
+                        <div class="group-icon">👩‍👧‍👦</div>
+                    </div>
+                    <div class="group-card-content">
+                        <div class="group-meta">
+                            <span>0 members</span>
+                            <span class="group-status">Active</span>
+                        </div>
+                        <h3>Single Parents Support Network</h3>
+                        <p>A supportive community for single parents to share experiences, resources, and encouragement. Find practical tips and emotional support from those who understand your journey.</p>
+                        <button class="btn" style="width: 100%;" onclick="showLoginModal()">Join Group</button>
+                    </div>
+                </div>
+                
+                <!-- Parents of Teenagers -->
+                <div class="group-card">
+                    <div class="group-card-header" style="background: var(--color-light-secondary);">
+                        <div class="group-icon">👨‍👩‍👧‍👦</div>
+                    </div>
+                    <div class="group-card-content">
+                        <div class="group-meta">
+                            <span>0 members</span>
+                            <span class="group-status">Active</span>
+                        </div>
+                        <h3>Parents of Teenagers (14-18 Years)</h3>
+                        <p>For parents of teens navigating independence, identity, mental health, school, and preparing for adulthood.</p>
+                        <button class="btn" style="width: 100%;" onclick="showLoginModal()">Join Group</button>
+                    </div>
+                </div>
+                
+                <!-- Parents of Middle Schoolers -->
+                <div class="group-card">
+                    <div class="group-card-header" style="background: var(--color-light-primary);">
+                        <div class="group-icon">👫</div>
+                    </div>
+                    <div class="group-card-content">
+                        <div class="group-meta">
+                            <span>0 members</span>
+                            <span class="group-status">Active</span>
+                        </div>
+                        <h3>Parents of Middle Schoolers (11-13 Years)</h3>
+                        <p>Navigate the unique challenges of middle school years together - from academic pressure to social dynamics and emotional development.</p>
+                        <button class="btn" style="width: 100%;" onclick="showLoginModal()">Join Group</button>
+                    </div>
+                </div>
+                
+                <!-- Parents of Elementary School Children -->
+                <div class="group-card">
+                    <div class="group-card-header" style="background: var(--color-accent);">
+                        <div class="group-icon">👫</div>
+                    </div>
+                    <div class="group-card-content">
+                        <div class="group-meta">
+                            <span>0 members</span>
+                            <span class="group-status">Active</span>
+                        </div>
+                        <h3>Parents of Elementary School Children (5-12 Years)</h3>
+                        <p>Share tips for homework help, extracurricular activities, building independence, and supporting your child's learning journey.</p>
+                        <button class="btn" style="width: 100%;" onclick="showLoginModal()">Join Group</button>
+                    </div>
+                </div>
+                
+                <!-- Parents of Toddlers -->
+                <div class="group-card">
+                    <div class="group-card-header" style="background: var(--color-success);">
+                        <div class="group-icon">👫</div>
+                    </div>
+                    <div class="group-card-content">
+                        <div class="group-meta">
+                            <span>0 members</span>
+                            <span class="group-status">Active</span>
+                        </div>
+                        <h3>Parents of Toddlers (1-4 Years)</h3>
+                        <p>A group for parents navigating the toddler years. Share experiences about tantrums, potty training, sleep challenges, and developmental milestones.</p>
+                        <button class="btn" style="width: 100%;" onclick="showLoginModal()">Join Group</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Login Required Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            
+            <div class="modal-content">
+                <h2 class="modal-title">Login Required</h2>
+                
+                <div class="modal-icon">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8H17V6C17 3.24 14.76 1 12 1S7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM9 6C9 4.34 10.34 3 12 3S15 4.34 15 6V8H9V6ZM18 20H6V10H18V20ZM12 17C13.1 17 14 16.1 14 15S13.1 13 12 13S10 13.9 10 15S10.9 17 12 17Z" fill="white"/>
+                    </svg>
+                </div>
+                
+                <p class="modal-message">
+                    You are not logged in. To join a group you need to sign in or create an account.
+                </p>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn">Sign In / Register</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745516910/horizontal1_t5oozu.svg" alt="The Parent List Logo">
+                    </div>
+                    <p>Your comprehensive resource for parenting support, community, and verified local services. We're here to be your village on the parenting journey.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520304/facebook_zyrmtx.svg" alt="Facebook">
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520364/instagram_nqmlcz.svg" alt="Instagram">
+                        </a>
+                        <a href="#" class="social-icon" title="Pinterest">
+                            <img src="https://res.cloudinary.com/dtnpgsibs/image/upload/v1745520405/pinterest_c9smwm.svg" alt="Pinterest">
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Main Links Column -->
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="directory.html">Directory</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resource Links Column -->
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Health & Wellness</a></li>
+                        <li><a href="#">Education</a></li>
+                        <li><a href="#">Activities</a></li>
+                        <li><a href="#">Childcare</a></li>
+                        <li><a href="#">Family Support</a></li>
+                        <li><a href="#">Free Resources</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter Column -->
+                <div class="footer-subscribe">
+                    <h3>Stay Connected</h3>
+                    <p>Get weekly parenting tips, local event updates, and new resource recommendations.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Parent List. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

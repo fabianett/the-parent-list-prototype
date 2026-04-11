@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parent List - Email Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Color palette - exactly as used in the site */
+        :root {
+            /* Primary color palette */
+            --color-cream: #F4F3F1;
+            --color-dark: #414141;
+            --color-primary: #4EC6C2;
+            --color-secondary: #F98C9C;
+            --color-light-primary: #B3C9AD;
+            --color-light-secondary: #C8B8DB;
+            --color-light: #F4F3F1;
+            --color-accent: #D17456;
+            --color-success: #3E655A;
+            --color-warning: #A8516E;
+            
+            /* Legacy colors for backward compatibility */
+            --color-sage: #B3C9AD;
+            --color-blue: #89A6C4;
+            --color-turquoise: #4ECDC4;
+            --color-terracotta: #D17456;
+            --color-lavender: #C8B8DB;
+            --color-green: #3E655A;
+            --color-raspberry: #A8516E;
+        }
+        
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: var(--color-cream);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Email container */
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* Header - matching site header */
+        .header {
+            background-color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            margin-bottom: 20px;
+        }
+        
+        .logo img {
+            height: 100px;
+            width: auto;
+            max-width: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .welcome-title {
+            color: var(--color-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .tagline {
+            color: var(--color-dark);
+            font-size: 16px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px 30px;
+            background-color: white;
+        }
+        
+        .greeting {
+            font-size: 18px;
+            color: var(--color-dark);
+            margin-bottom: 20px;
+        }
+        
+        .greeting strong {
+            color: var(--color-primary);
+        }
+        
+        .main-message {
+            font-size: 16px;
+            color: var(--color-dark);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        /* Verification section */
+        .verification-section {
+            background-color: var(--color-cream);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .verification-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+        
+        .verification-subtitle {
+            font-size: 16px;
+            color: var(--color-dark);
+            margin-bottom: 25px;
+        }
+        
+        /* CTA Button - using secondary color as in site */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 30px;
+            background-color: var(--color-secondary);
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--color-light-secondary);
+        }
+        
+        /* Alternative links */
+        .alternative-section {
+            background-color: var(--color-cream);
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        
+        .alternative-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+        }
+        
+        .alternative-section p {
+            font-size: 14px;
+            color: var(--color-dark);
+            margin-bottom: 15px;
+        }
+        
+        .link-box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--color-primary);
+            word-break: break-all;
+            border-radius: 6px;
+        }
+        
+        .link-box a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Important notice */
+        .important-notice {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .important-notice strong {
+            font-weight: 600;
+        }
+        
+        /* Benefits section */
+        .benefits-section {
+            margin-top: 40px;
+        }
+        
+        .benefits-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--color-dark);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .benefits-list {
+            list-style: none;
+        }
+        
+        .benefit-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--color-cream);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+        
+        .benefit-bullet {
+            color: var(--color-light-primary);
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .benefit-content h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-dark);
+            margin-bottom: 5px;
+        }
+        
+        .benefit-content p {
+            font-size: 14px;
+            color: var(--color-dark);
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .team-signature {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        
+        .footer-message {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .footer-links {
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: var(--color-primary);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-note {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+        
+        .footer-note a {
+            color: var(--color-primary);
+        }
+        
+        .copyright {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .email-container {
+                margin: 10px;
+            }
+            
+            .header,
+            .content,
+            .footer {
+                padding: 20px;
+            }
+            
+            .welcome-title {
+                font-size: 24px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <img src="https://drive.google.com/uc?export=view&id=10-hFc1xuH2NELwvW37quww19AHDqSqZ_" alt="The Parent List Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display: none; font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 600; color: var(--color-primary);">The Parent List</div>
+            </div>
+            <h1 class="welcome-title">Welcome to our community!</h1>
+            <p class="tagline">Your parenting village in one place</p>
+        </header>
+        
+        <!-- Content -->
+        <main class="content">
+            <div class="greeting">
+                Hi <strong>harmonicmediagroup25@gmail.com</strong>,
+            </div>
+            
+            <p class="main-message">
+                Thank you for joining The Parent List community! We're excited to have you as part of our growing family of parents supporting each other on this incredible journey.
+            </p>
+            
+            <!-- Verification Section -->
+            <div class="verification-section">
+                <h2 class="verification-title">To complete your registration, please verify your email address by clicking the button below:</h2>
+                <a href="https://api.theparentlist.com/api/v1/auth/verify-success/d0ec84d16052cef8e2ffe4a186a29f27dec317962d25ffaa6d4021785f044ac2" class="btn">
+                    Verify My Email
+                </a>
+            </div>
+            
+            <!-- Alternative Links -->
+            <div class="alternative-section">
+                <h3>Can't click the button?</h3>
+                <p>Copy and paste this link into your browser:</p>
+                
+                <div class="link-box">
+                    <a href="https://api.theparentlist.com/api/v1/auth/verify-success/d0ec84d16052cef8e2ffe4a186a29f27dec317962d25ffaa6d4021785f044ac2">
+                        https://api.theparentlist.com/api/v1/auth/verify-success/d0ec84d16052cef8e2ffe4a186a29f27dec317962d25ffaa6d4021785f044ac2
+                    </a>
+                </div>
+                
+                <div class="important-notice">
+                    <strong>Important:</strong> This verification link will expire in 24 hours for security reasons.
+                </div>
+            </div>
+            
+            <!-- Benefits Section -->
+            <div class="benefits-section">
+                <h2 class="benefits-title">Once verified, you'll be able to:</h2>
+                
+                <ul class="benefits-list">
+                    <li class="benefit-item">
+                        <div class="benefit-bullet">•</div>
+                        <div class="benefit-content">
+                            <h4>Join community groups and discussions</h4>
+                            <p>Connect with other parents and participate in meaningful conversations</p>
+                        </div>
+                    </li>
+                    
+                    <li class="benefit-item">
+                        <div class="benefit-bullet">•</div>
+                        <div class="benefit-content">
+                            <h4>Share experiences and get support</h4>
+                            <p>Get advice and encouragement from our supportive parent community</p>
+                        </div>
+                    </li>
+                    
+                    <li class="benefit-item">
+                        <div class="benefit-bullet">•</div>
+                        <div class="benefit-content">
+                            <h4>Access exclusive parenting resources</h4>
+                            <p>Discover curated guides, articles, and tools for every parenting stage</p>
+                        </div>
+                    </li>
+                    
+                    <li class="benefit-item">
+                        <div class="benefit-bullet">•</div>
+                        <div class="benefit-content">
+                            <h4>Connect with other parents in your area</h4>
+                            <p>Find local parent groups and activities in your community</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="team-signature">The Parent List Team</div>
+            <p class="footer-message">We're here to support you on your parenting journey!</p>
+            
+            <div class="footer-links">
+                <a href="https://theparentlist.com/privacy">Privacy Policy</a>
+                <a href="https://theparentlist.com/terms">Terms of Service</a>
+            </div>
+            
+            <p class="footer-note">
+                If you didn't create an account with The Parent List, please ignore this email.<br>
+                For any questions or support, contact us at 
+                <a href="mailto:community@theparentlist.com">community@theparentlist.com</a>
+            </p>
+            
+            <div class="copyright">
+                © 2025 The Parent List, a Harmonic Media Group LLC venture. All rights reserved.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
