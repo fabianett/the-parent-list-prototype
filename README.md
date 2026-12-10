@@ -3,6 +3,8 @@
 **Product case study · Product ownership, business analysis, and front-end prototyping**  
 **Created by Fabianett Salas Ibarra · 2025**
 
+**[View the live demo](https://the-parent-list.netlify.app/)**
+
 I conceived The Parent List when I started studying technology. As a mother in the Tampa Bay area, I wanted an easier way to find local resources for my family, get practical guidance from professionals, and connect with other parents. I turned that need into a product concept, wrote specifications, and built a high-fidelity front-end prototype to show how the pieces would work together.
 
 ## Product vision
